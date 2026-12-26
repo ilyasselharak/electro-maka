@@ -10,15 +10,17 @@ const MINUTE = 60_000;
 /** Waits before each new try when Electro Darna does not answer. */
 const RETRY_DELAYS = [MINUTE, 5 * MINUTE, 30 * MINUTE, 120 * MINUTE, 720 * MINUTE, 1440 * MINUTE];
 
-type OrderFields = Pick<Doc<"orders">, "number" | "createdAt" | "customer" | "items" | "subtotal" | "discount" | "deliveryFee" | "total" | "paymentMethod">;
+type OrderFields = Pick<Doc<"orders">, "number" | "createdAt" | "customer" | "items" | "subtotal" | "discount" | "deliveryFee" | "total" | "paymentMethod" | "deliveryPending">;
 
 /** Request body expected by Electro Darna. Amounts are already in MAD. */
 export function toDarnaOrder(o: OrderFields) {
   const { name, phone, city, address, notes } = o.customer;
+  // Electro Darna has no field for it: without this line the fee would read as free delivery.
+  const note = [notes, o.deliveryPending && "Frais de livraison à confirmer avec le client."].filter(Boolean).join("\n");
   return {
     number: o.number,
     createdAt: o.createdAt,
-    customer: { name, phone, city, address, ...(notes ? { note: notes } : {}) },
+    customer: { name, phone, city, address, ...(note ? { note } : {}) },
     items: o.items.map((i) => ({ name: i.name, sku: i.sku, quantity: i.qty, unitPrice: i.unitPrice, lineTotal: i.unitPrice * i.qty })),
     subtotal: o.subtotal,
     discount: o.discount,

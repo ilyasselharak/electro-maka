@@ -28,6 +28,9 @@ describe("order sent to Electro Darna", () => {
       paymentMethod: "cod",
     });
   });
+  test("says when the delivery fee is still to confirm", () => {
+    expect(toDarnaOrder({ ...order, deliveryPending: true }).customer.note).toBe("Appeler avant\nFrais de livraison à confirmer avec le client.");
+  });
   test("leaves the note out when the customer wrote none", () => {
     expect(toDarnaOrder({ ...order, customer: { ...order.customer, notes: undefined } }).customer).not.toHaveProperty("note");
   });
