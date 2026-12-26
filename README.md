@@ -62,6 +62,10 @@ without WebGL. After changing a model: `npm run dev -- -p 3300`, then `npm run r
 **Prices and stock** are always recomputed by Convex at checkout. An old price shows only if it is
 higher than the current one.
 
+**Orders in the Electro Darna admin.** With `ELECTRODARNA_ORDERS_URL` and `ELECTRODARNA_ORDERS_KEY` set in
+the Convex environment (not Vercel), every new order is also sent there (`convex/darnaOrders.ts`). Without
+them nothing is sent. Orders missed before: `npx convex run darnaOrders:resend '{"since":<time in ms>}'`.
+
 **SEO.** Self canonicals, `ar-MA` / `fr-MA` / `x-default`, sitemap with images, Product, ItemList,
 BreadcrumbList, Organization and Article JSON-LD from real data only, Merchant feed at
 `/feeds/google-merchant.xml`. Texts can be overridden in Admin → SEO.
