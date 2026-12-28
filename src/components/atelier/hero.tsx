@@ -18,11 +18,12 @@ const cta = "max-sm:h-12 max-sm:px-4 max-sm:text-[0.92rem]";
 const N = machine.parts.length;
 
 /**
- * Home hero. The server sends a finished page: headline, buttons and the poster of the closed machine,
- * then the open drawing with its legend. Browsers that can run the live drawing get the scroll story
- * instead of that second block.
+ * "Voir dedans" story on the home page, below the products (the shop's first screen is ShopHero).
+ * The server sends a finished block: heading, button and the poster of the closed machine, then the
+ * open drawing with its legend. Browsers that can run the live drawing get a short scroll story
+ * (300 svh, was 560 svh as the old hero) instead of that second block.
  */
-export function Hero() {
+export function InsideStory() {
   const { dict, href, t, locale } = useI18n();
   const live = useCanRun3D();
   const track = useRef<HTMLElement>(null);
@@ -100,28 +101,28 @@ export function Hero() {
 
   const words = (
     <>
-      <h1 className="text-display font-semibold">{dict.hero.title}</h1>
-      <p className="mt-4 max-w-[42ch] text-[1.02rem] leading-relaxed text-chaux/90 short:text-[0.95rem] short:leading-normal sm:text-[1.15rem]">{dict.hero.subtitle}</p>
+      <h2 id="voir-dedans" className="text-headline font-semibold">{dict.shop.insideTitle}</h2>
+      <p className="mt-4 max-w-[42ch] text-[1.02rem] leading-relaxed text-chaux/90 short:text-[0.95rem] short:leading-normal sm:text-[1.15rem]">{dict.shop.insideText}</p>
       <div className="mt-6 flex flex-wrap gap-2 short:mt-4 sm:gap-3">
-        <Link href={href("/boutique")} className={buttonClass("light", "lg", cta)}>
-          {dict.hero.primary}
-        </Link>
         {live ? (
-          <button type="button" onClick={() => jump(partProgress(0, N))} className={buttonClass("onFes", "lg", cta)}>
+          <button type="button" onClick={() => jump(partProgress(0, N))} className={buttonClass("light", "lg", cta)}>
             {dict.hero.secondary}
           </button>
         ) : (
-          <a href="#dedans" className={buttonClass("onFes", "lg", cta)}>
+          <a href="#dedans" className={buttonClass("light", "lg", cta)}>
             {dict.hero.secondary}
           </a>
         )}
+        <Link href={href("/voir-dedans")} className={buttonClass("onFes", "lg", cta)}>
+          {dict.nav.inside}
+        </Link>
       </div>
     </>
   );
 
   return (
     <>
-      <section ref={track} className={cn("relative", live && "h-[560svh]")}>
+      <section ref={track} aria-labelledby="voir-dedans" className={cn("relative mt-6 sm:mt-10", live && "h-[300svh]")}>
         <div className="sticky top-[var(--header-h)] h-[calc(100svh-var(--header-h))] min-h-[560px] px-2 pb-2 sm:px-3 sm:pb-3">
           <div className="panel-3d on-fes h-full overflow-hidden rounded-[8px] [--panel-inset:8px] sm:[--panel-inset:12px]">
             {/* Drawing: lower half on phones (moves up once the words leave), end side on desktop. */}
@@ -136,7 +137,6 @@ export function Hero() {
                 src="/images/atelier/washer-closed.webp"
                 alt={t(machine.title)}
                 fill
-                preload
                 sizes="(max-width: 1024px) 92vw, 60vw"
                 className={cn("object-contain", (ready || started) && "invisible")}
               />

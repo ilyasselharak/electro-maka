@@ -70,7 +70,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[lang]">)
         <I18nProvider locale={lang} dict={dict}>
           <ConvexProvider>
             <Suspense fallback={<div className="fixed inset-x-0 top-0 z-50 h-[var(--header-h)]" aria-hidden />}>
-              <Header categories={navCategories} brands={rankBrands(boot.brands, products).slice(0, 14).map(({ slug, name }) => ({ slug, name }))} hasOffers={hasOffers} />
+              <Header categories={navCategories} brands={rankBrands(boot.brands, products).slice(0, 14).map(({ slug, name }) => ({ slug, name }))} hasOffers={hasOffers} whatsapp={boot.settings.whatsapp} />
             </Suspense>
             <main id="main">{children}</main>
             <Footer locale={lang} dict={dict} categories={boot.categories} settings={boot.settings} />

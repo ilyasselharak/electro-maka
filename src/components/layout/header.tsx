@@ -6,6 +6,8 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { Logo } from "@/components/brand/logo";
+import { WhatsAppIcon } from "@/components/product/actions";
+import { isRealPhone } from "@/lib/contact";
 import { useI18n } from "@/components/providers/i18n";
 import { Drawer } from "@/components/ui/overlay";
 import { SITE } from "@/lib/site";
@@ -16,7 +18,7 @@ import { SearchOverlay } from "./search-overlay";
 
 type NavCategory = Pick<Category, "slug" | "name" | "image" | "synonyms">;
 
-function LanguageSwitch({ className }: { className?: string }) {
+function LanguageSwitch({ className, short }: { className?: string; short?: boolean }) {
   const { locale, dict } = useI18n();
   const pathname = usePathname();
   const sp = useSearchParams();
@@ -30,14 +32,14 @@ function LanguageSwitch({ className }: { className?: string }) {
       aria-label={dict.nav.switchLabel}
       className={cn("text-[0.92rem] font-medium hover:text-fes", className)}
     >
-      {dict.nav.switchTo}
+      {short ? (locale === "ar" ? "FR" : "ع") : dict.nav.switchTo}
     </a>
   );
 }
 
 const NAV = "inline-flex h-11 items-center text-[0.95rem] font-medium hover:text-fes";
 
-export function Header({ categories, brands, hasOffers }: { categories: NavCategory[]; brands: Pick<Brand, "slug" | "name">[]; hasOffers: boolean }) {
+export function Header({ categories, brands, hasOffers, whatsapp }: { categories: NavCategory[]; brands: Pick<Brand, "slug" | "name">[]; hasOffers: boolean; whatsapp: string }) {
   const { dict, href, t, locale } = useI18n();
   const pathname = usePathname();
   const [mega, setMega] = useState(false);
@@ -48,6 +50,7 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
   const setCartOpen = useCart((s) => s.setOpen);
   const wishCount = useWishlist((s) => s.ids.length);
   const closeSearch = useCallback(() => setSearch(false), []);
+  const wa = isRealPhone(whatsapp) ? `https://wa.me/${whatsapp.replace(/\D/g, "")}` : null;
 
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
@@ -81,7 +84,7 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 bg-chaux text-ink">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-chaux text-ink">
         <div className="container-x flex h-[var(--header-h)] items-center gap-2 lg:gap-7">
           <button type="button" className={cn(iconBtn, "-ms-2.5 lg:hidden")} onClick={() => setMobile(true)} aria-label={dict.nav.menu} aria-expanded={mobile}>
             <Menu className="h-6 w-6" strokeWidth={1.8} />
@@ -108,16 +111,22 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
           </button>
 
           <div className="ms-auto flex items-center md:ms-0">
+            {wa && (
+              <a href={wa} target="_blank" rel="noopener noreferrer" className={cn(iconBtn, "text-[#1f7a4d] hover:bg-[#1f7a4d]/10")} aria-label="WhatsApp">
+                <WhatsAppIcon className="h-[22px] w-[22px]" />
+              </a>
+            )}
             <button type="button" onClick={() => setSearch(true)} className={cn(iconBtn, "md:hidden")} aria-label={dict.nav.search}>
               <Search className="h-5 w-5" strokeWidth={1.8} />
             </button>
-            <Suspense fallback={<span className="mx-2 hidden w-12 md:inline-block" />}>
+            <Suspense fallback={<span className="inline-block h-11 w-11 md:mx-2 md:w-14" />}>
+              <LanguageSwitch short className="grid h-11 min-w-11 place-items-center rounded-[4px] font-semibold hover:bg-menthe md:hidden" />
               <LanguageSwitch className="mx-2 hidden md:inline" />
             </Suspense>
             <Link href={href("/compte")} prefetch={false} className={cn(iconBtn, "hidden sm:grid")} aria-label={dict.nav.account}>
               <User className="h-5 w-5" strokeWidth={1.8} />
             </Link>
-            <Link href={href("/favoris")} className={cn(iconBtn, "max-[359px]:hidden")} aria-label={`${dict.nav.wishlist}${hydrated && wishCount ? ` (${wishCount})` : ""}`}>
+            <Link href={href("/favoris")} className={cn(iconBtn, "max-sm:hidden")} aria-label={`${dict.nav.wishlist}${hydrated && wishCount ? ` (${wishCount})` : ""}`}>
               <Heart className="h-5 w-5" strokeWidth={1.8} />
               {count(wishCount)}
             </Link>
@@ -165,7 +174,7 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
       <Drawer open={mobile} onClose={() => setMobile(false)} title={<Logo locale={locale} className="text-[15px]" />} side="start">
         <nav aria-label={dict.nav.menu} className="px-5 py-4">
           <ul className="space-y-0.5 text-[1.15rem] font-semibold text-ink">
-            {[{ to: "/boutique", label: dict.nav.allProducts }, ...links].map((l) => (
+            {[{ to: "/boutique", label: dict.nav.allProducts }, ...links, { to: "/favoris", label: dict.nav.wishlist }].map((l) => (
               <li key={l.to}>
                 <Link href={href(l.to)} className="flex min-h-11 items-center">{l.label}</Link>
               </li>

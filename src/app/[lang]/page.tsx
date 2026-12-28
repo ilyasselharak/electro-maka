@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/atelier/hero";
+import { InsideStory } from "@/components/atelier/hero";
+import { ShopHero } from "@/components/home/shop-hero";
 import { BrandsSection, CategoryIndex, CollectionsSection, GuidesSection, InsideSection, NewsletterSection, ProductSection, ServicesSection, type CategoryStat } from "@/components/home/sections";
 import { JsonLd } from "@/components/seo/json-ld";
 import { rankBrands } from "@/lib/brand-text";
@@ -35,10 +36,15 @@ export default async function HomePage() {
   const pick = (f: (p: (typeof products)[number]) => unknown) => products.filter(f).slice(0, 8);
 
   const render: Record<string, React.ReactNode> = {
-    hero: <Hero key="hero" />,
+    hero: <ShopHero key="hero" {...base} products={products} categories={boot.categories} brands={boot.brands} settings={boot.settings} />,
     categories: <CategoryIndex key="categories" {...base} categories={boot.categories} stats={stats} />,
     featured: <ProductSection key="featured" {...shop} title={dict.home.featuredTitle} products={pick((p) => p.featured)} listName="featured" viewAll="/boutique" />,
-    inside: <InsideSection key="inside" {...base} categories={boot.categories} />,
+    inside: (
+      <div key="inside">
+        <InsideStory />
+        <InsideSection {...base} categories={boot.categories} />
+      </div>
+    ),
     collections: <CollectionsSection key="collections" {...base} collections={boot.collections} products={products} />,
     bestsellers: <ProductSection key="bestsellers" {...shop} title={dict.home.bestSellersTitle} products={pick((p) => p.bestSeller)} listName="best_sellers" />,
     new: <ProductSection key="new" {...shop} title={dict.home.newArrivalsTitle} products={pick((p) => p.isNew)} listName="new_arrivals" viewAll="/boutique?sort=new" />,
@@ -54,7 +60,7 @@ export default async function HomePage() {
     <div className="pt-[var(--header-h)]">
       <JsonLd data={[organizationLd(boot.settings), websiteLd(lang)]} />
       {/* The page must keep its h1 even when the hero is switched off in Admin. */}
-      {!order.includes("hero") && <h1 className="container-x pt-12 text-display font-semibold text-ink">{dict.hero.title}</h1>}
+      {!order.includes("hero") && <h1 className="container-x pt-12 text-display font-semibold text-ink">{dict.shop.title}</h1>}
       {order.map((k) => render[k])}
     </div>
   );

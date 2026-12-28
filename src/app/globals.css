@@ -62,8 +62,12 @@
 }
 
 :root {
-  --header-h: 68px;
+  --header-h: 56px;
   color-scheme: light;
+}
+
+@media (min-width: 1024px) {
+  :root { --header-h: 68px; }
 }
 
 html {
