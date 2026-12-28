@@ -87,7 +87,7 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
             <Menu className="h-6 w-6" strokeWidth={1.8} />
           </button>
           <Link href={href("/")} aria-label={`${locale === "ar" ? SITE.nameAr : SITE.name}, ${dict.nav.home}`} className="shrink-0">
-            <Logo locale={locale} className="text-[14px] sm:text-[16px]" />
+            <Logo locale={locale} className="text-[16px]" />
           </Link>
 
           <nav aria-label={dict.nav.menu} className="hidden items-center gap-6 lg:flex">

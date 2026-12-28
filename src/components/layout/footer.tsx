@@ -20,7 +20,7 @@ export function Footer({ locale, dict, categories, settings }: { locale: Locale;
     <footer className="on-fes bg-ink text-chaux">
       <div className="container-x grid gap-x-14 gap-y-10 pb-12 pt-14 lg:grid-cols-[1.1fr_1.8fr_0.8fr]">
         <div className="max-w-sm">
-          <Logo locale={locale} className="text-[20px]" />
+          <Logo locale={locale} tone="dark" className="text-[22px]" />
           <p className="mt-5 leading-relaxed text-chaux/80">{dict.footer.tagline}</p>
           <p className="mt-3 text-chaux/80">{dict.footer.payment}</p>
           {(hasContact(settings) || settings.address) && (
