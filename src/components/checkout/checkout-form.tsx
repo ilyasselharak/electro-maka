@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 import type { DeliveryZone, SiteSettings } from "@/lib/types";
 import { isRealPhone } from "@/lib/contact";
 import { feeFor, feeKnown } from "@/lib/delivery";
+import { codShownAvailable } from "@/lib/payment";
 import { whatsappLink } from "@/lib/whatsapp";
 
 type Props = { zones: DeliveryZone[]; settings: SiteSettings };
@@ -81,7 +82,8 @@ function CheckoutForm({
   const known = feeKnown(settings, zone);
   const fallbackFee = zone && known ? feeFor(zone, clientSubtotal) : 0;
   const totals = quote ?? { subtotal: clientSubtotal, discount: 0, deliveryFee: fallbackFee, total: clientSubtotal + fallbackFee, deliveryPending: !known };
-  const codAvailable = quote ? quote.codAvailable : settings.codEnabled && Boolean(zone?.cod ?? true);
+  // Before a city is chosen the server quote has no zone and says "no COD": show COD as available (MAK-D-01).
+  const codAvailable = codShownAvailable(settings, zone, quote);
   const transferAvailable = quote ? quote.transferAvailable : settings.bankTransferEnabled;
 
   // Effective method follows what the chosen city allows.
