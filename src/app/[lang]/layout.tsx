@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Beiruti, Special_Gothic, Vazirmatn } from "next/font/google";
 import { Suspense } from "react";
 import "../globals.css";
+import { GoogleTagManager, GTM_ID } from "@/components/google-tag-manager";
 import { AnalyticsScripts } from "@/components/layout/analytics-scripts";
 import { CartDrawer } from "@/components/layout/cart-drawer";
 import { CompareBar } from "@/components/layout/compare-bar";
@@ -75,7 +76,9 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[lang]">)
             <Suspense>
               <CompareBar />
             </Suspense>
-            <AnalyticsScripts ga4={a.ga4 || process.env.NEXT_PUBLIC_GA4_ID} gtm={a.gtm || process.env.NEXT_PUBLIC_GTM_ID} metaPixel={a.metaPixel || process.env.NEXT_PUBLIC_META_PIXEL_ID} />
+            <GoogleTagManager />
+            {/* GTM_ID is always loaded above: never load the same container twice. */}
+            <AnalyticsScripts ga4={a.ga4 || process.env.NEXT_PUBLIC_GA4_ID} gtm={[a.gtm, process.env.NEXT_PUBLIC_GTM_ID].find((id) => id && id !== GTM_ID)} metaPixel={a.metaPixel || process.env.NEXT_PUBLIC_META_PIXEL_ID} />
           </ConvexProvider>
         </I18nProvider>
       </body>
