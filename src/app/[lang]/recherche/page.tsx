@@ -38,11 +38,11 @@ async function Results({ searchParams }: PageProps<"/[lang]/recherche">) {
   return (
     <>
       <header className="mb-10 border-b border-line pb-8">
-        <h1 className="text-headline font-semibold text-navy">{q ? dict.search.resultsFor.replace("{q}", q) : dict.search.title}</h1>
+        <h1 className="text-headline font-semibold text-ink">{q ? dict.search.resultsFor.replace("{q}", q) : dict.search.title}</h1>
         {cats.length > 0 && (
           <div className="mt-6 flex flex-wrap gap-2">
             {cats.map((c) => (
-              <Link key={c.slug} href={localePath(locale, `/categorie/${c.slug}`)} className="inline-flex min-h-11 items-center rounded-[4px] border border-line-strong bg-white px-4 text-navy hover:border-cobalt hover:text-cobalt">{c.name[locale]}</Link>
+              <Link key={c.slug} href={localePath(locale, `/categorie/${c.slug}`)} className="inline-flex min-h-11 items-center rounded-[4px] border border-line-strong bg-white px-4 text-ink hover:border-fes hover:text-fes">{c.name[locale]}</Link>
             ))}
           </div>
         )}
@@ -60,11 +60,11 @@ async function Results({ searchParams }: PageProps<"/[lang]/recherche">) {
         keepOrder
         emptyNode={
           <div className="border border-line-strong bg-white px-6 py-16 text-center">
-            <p className="text-lg font-medium text-navy">{dict.search.empty.replace("{q}", q)}</p>
+            <p className="text-lg font-medium text-ink">{dict.search.empty.replace("{q}", q)}</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink-600">{dict.search.emptyHint}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-2">
               {boot.categories.slice(0, 6).map((c) => (
-                <Link key={c.slug} href={localePath(locale, `/categorie/${c.slug}`)} className="inline-flex min-h-11 items-center rounded-[4px] border border-line-strong bg-white px-4 text-navy hover:border-cobalt hover:text-cobalt">{c.name[locale]}</Link>
+                <Link key={c.slug} href={localePath(locale, `/categorie/${c.slug}`)} className="inline-flex min-h-11 items-center rounded-[4px] border border-line-strong bg-white px-4 text-ink hover:border-fes hover:text-fes">{c.name[locale]}</Link>
               ))}
             </div>
           </div>

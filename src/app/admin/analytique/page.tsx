@@ -30,12 +30,12 @@ export default function Analytics() {
               {integrations.map(([name, id]) => (
                 <li key={name} className="flex items-center gap-3">{id ? <CheckCircle2 className="h-4 w-4 text-success" /> : <Circle className="h-4 w-4 text-ink-500" />}<span className="flex-1">{name}</span><span className="text-xs text-ink-500">{id || "non configuré"}</span></li>
               ))}
-              <li className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-success" /><span className="flex-1">Flux Google Merchant</span><a href="/feeds/google-merchant.xml" className="text-xs font-semibold text-navy underline">ouvrir</a></li>
+              <li className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-success" /><span className="flex-1">Flux Google Merchant</span><a href="/feeds/google-merchant.xml" className="text-xs font-semibold text-ink underline">ouvrir</a></li>
             </ul>
             <p className="mt-4 text-xs text-ink-500">Les identifiants se règlent dans Paramètres. Les scripts ne se chargent qu&apos;après consentement du visiteur.</p>
           </Card>
           <Card title="Événements suivis">
-            <ul className="flex flex-wrap gap-1.5">{EVENTS.map((e) => <li key={e} className="bg-cobalt/10 px-2 py-1 font-mono text-xs text-navy">{e}</li>)}</ul>
+            <ul className="flex flex-wrap gap-1.5">{EVENTS.map((e) => <li key={e} className="bg-fes/10 px-2 py-1 font-mono text-xs text-ink">{e}</li>)}</ul>
             <p className="mt-4 text-xs text-ink-500">Dédoublonnés par session ; « purchase » est indexé sur le numéro de commande. Aucune donnée personnelle (nom, téléphone, adresse) n&apos;est envoyée.</p>
           </Card>
         </div>

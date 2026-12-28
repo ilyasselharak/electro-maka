@@ -35,13 +35,13 @@ export default function Promotions() {
         </Card>
       )}
       {!list ? <TableSkeleton /> : list.length === 0 ? <Empty>Aucun code promo.</Empty> : (
-        <div className="overflow-x-auto border border-line bg-porcelain">
+        <div className="overflow-x-auto border border-line bg-chaux">
           <table className="w-full text-sm">
-            <thead className="bg-porcelain-200 text-left text-xs text-ink-500"><tr><th className="px-4 py-3">Code</th><th className="px-4 py-3">Remise</th><th className="px-4 py-3">Minimum</th><th className="px-4 py-3">Utilisations</th><th className="px-4 py-3">État</th><th /></tr></thead>
+            <thead className="bg-chaux-200 text-left text-xs text-ink-500"><tr><th className="px-4 py-3">Code</th><th className="px-4 py-3">Remise</th><th className="px-4 py-3">Minimum</th><th className="px-4 py-3">Utilisations</th><th className="px-4 py-3">État</th><th /></tr></thead>
             <tbody>
               {list.map((c) => (
                 <tr key={c._id} className="border-t border-line">
-                  <td className="px-4 py-3"><button type="button" className="font-mono font-semibold text-navy hover:underline" onClick={() => { const { _id, _creationTime, uses, ...rest } = c; setD({ ...rest, id: _id }); }}>{c.code}</button><span className="block text-xs text-ink-500">{c.label}</span></td>
+                  <td className="px-4 py-3"><button type="button" className="font-mono font-semibold text-ink hover:underline" onClick={() => { const { _id, _creationTime, uses, ...rest } = c; setD({ ...rest, id: _id }); }}>{c.code}</button><span className="block text-xs text-ink-500">{c.label}</span></td>
                   <td className="px-4 py-3">{c.type === "percent" ? `${c.value} %` : mad(c.value)}</td>
                   <td className="px-4 py-3">{mad(c.minSubtotal)}</td>
                   <td className="px-4 py-3 tabular-nums">{c.uses}{c.maxUses ? ` / ${c.maxUses}` : ""}</td>

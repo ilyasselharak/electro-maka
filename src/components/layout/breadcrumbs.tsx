@@ -15,7 +15,7 @@ export function Breadcrumbs({ locale, items, label }: { locale: Locale; items: {
               {i === items.length - 1 ? (
                 <span aria-current="page" className="text-ink-600">{it.name}</span>
               ) : (
-                <Link href={localePath(locale, it.path)} className="hover:text-navy hover:underline">
+                <Link href={localePath(locale, it.path)} className="hover:text-ink hover:underline">
                   {it.name}
                 </Link>
               )}

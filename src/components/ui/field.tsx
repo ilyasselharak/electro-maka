@@ -2,12 +2,12 @@ import { cn } from "@/lib/utils";
 import type { ComponentProps, ReactNode } from "react";
 
 export const inputClass =
-  "block w-full rounded-[4px] border border-line-strong bg-white px-4 text-[1rem] text-ink placeholder:text-ink-500/70 transition-colors focus:border-cobalt focus:outline-3 focus:outline-cobalt/25 focus-visible:outline-offset-0 aria-[invalid=true]:border-danger";
+  "block w-full rounded-[4px] border border-line-strong bg-white px-4 text-[1rem] text-ink placeholder:text-ink-500/70 transition-colors focus:border-fes focus:outline-3 focus:outline-fes/25 focus-visible:outline-offset-0 aria-[invalid=true]:border-danger";
 
 export function Field({ label, hint, error, children, htmlFor, className }: { label: ReactNode; hint?: ReactNode; error?: string | null; children: ReactNode; htmlFor: string; className?: string }) {
   return (
     <div className={cn("space-y-2", className)}>
-      <label htmlFor={htmlFor} className="block text-[0.92rem] font-semibold text-navy">
+      <label htmlFor={htmlFor} className="block text-[0.92rem] font-semibold text-ink">
         {label}
       </label>
       {children}

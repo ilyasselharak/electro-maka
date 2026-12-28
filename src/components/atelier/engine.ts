@@ -20,7 +20,7 @@ export type Engine = {
 };
 
 const FOV = 20;
-const YELLOW = new THREE.Color("#ffc61a");
+const YELLOW = new THREE.Color("#f2b33d");
 const damp = (from: number, to: number, speed: number, dt: number) => from + (to - from) * (1 - Math.exp(-speed * dt));
 
 /**
@@ -43,9 +43,9 @@ export function createEngine(canvas: HTMLCanvasElement, id: MachineId, opts: { o
   pmrem.dispose();
   const key = new THREE.DirectionalLight("#ffffff", 2.1);
   key.position.set(6, 14, 12);
-  const rim = new THREE.DirectionalLight("#9db8ff", 1.1);
+  const rim = new THREE.DirectionalLight("#a9dcc6", 1.1);
   rim.position.set(-10, 4, -6);
-  const side = new THREE.DirectionalLight("#b9ccff", 0.9);
+  const side = new THREE.DirectionalLight("#c6e6d8", 0.9);
   side.position.set(14, 2, 3);
   scene.add(key, rim, side);
 

@@ -18,12 +18,12 @@ export default function Media() {
       {!list ? <TableSkeleton /> : list.length === 0 ? <Empty>La bibliothèque est vide. Les images du catalogue de démonstration sont servies depuis /public.</Empty> : (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {list.map((m) => (
-            <li key={m._id} className="border border-line bg-porcelain">
+            <li key={m._id} className="border border-line bg-chaux">
               <div className="relative aspect-square bg-[#ffffff]">
                 {m.kind === "image" && m.url ? <Image src={m.url} alt={m.alt?.fr ?? ""} fill sizes="240px" className="object-cover" /> : <span className="absolute inset-0 grid place-items-center text-xs font-bold uppercase text-ink-500">{m.kind}</span>}
               </div>
               <div className="p-3 text-xs">
-                <p className="truncate font-medium text-navy" title={m.name}>{m.name}</p>
+                <p className="truncate font-medium text-ink" title={m.name}>{m.name}</p>
                 <p className="text-ink-500">{Math.round(m.size / 1024)} Ko</p>
                 <div className="mt-2 flex gap-1">
                   <Btn tone="ghost" className="h-8 px-2" onClick={() => { navigator.clipboard.writeText(m.url ?? ""); toast("URL copiée"); }}><Copy className="h-3.5 w-3.5" /> URL</Btn>

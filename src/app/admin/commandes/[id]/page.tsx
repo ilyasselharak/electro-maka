@@ -31,7 +31,7 @@ export default function OrderDetail({ params }: { params: Promise<{ id: string }
   const wa = `https://wa.me/${order.customer.phone.replace("+", "")}`;
   return (
     <>
-      <Link href="/admin/commandes" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-600 hover:text-navy"><ArrowLeft className="h-4 w-4" /> Commandes</Link>
+      <Link href="/admin/commandes" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-600 hover:text-ink"><ArrowLeft className="h-4 w-4" /> Commandes</Link>
       <PageHeader title={`Commande ${order.number}`} subtitle={`${date(order.createdAt)} · ${order.source} · ${order.locale.toUpperCase()}`} actions={<StatusBadge status={order.status} />} />
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
@@ -40,7 +40,7 @@ export default function OrderDetail({ params }: { params: Promise<{ id: string }
               {order.items.map((i) => (
                 <li key={i.sku} className="flex items-center gap-4 py-3">
                   <span className="relative h-16 w-12 shrink-0 bg-[#ffffff]">{i.image && <Image src={i.image} alt="" fill sizes="48px" className="object-contain" />}</span>
-                  <span className="flex-1 text-sm"><Link href={`/fr/produit/${i.slug}`} className="font-medium text-navy hover:underline">{i.name}</Link><span className="block text-xs text-ink-500">{i.sku}{i.finish ? ` · ${i.finish}` : ""}</span></span>
+                  <span className="flex-1 text-sm"><Link href={`/fr/produit/${i.slug}`} className="font-medium text-ink hover:underline">{i.name}</Link><span className="block text-xs text-ink-500">{i.sku}{i.finish ? ` · ${i.finish}` : ""}</span></span>
                   <span className="text-sm tabular-nums">{i.qty} × {mad(i.unitPrice)}</span>
                 </li>
               ))}
@@ -49,25 +49,25 @@ export default function OrderDetail({ params }: { params: Promise<{ id: string }
               <div className="flex justify-between"><dt>Sous-total</dt><dd>{mad(order.subtotal)}</dd></div>
               {order.discount > 0 && <div className="flex justify-between"><dt>Remise {order.couponCode}</dt><dd>−{mad(order.discount)}</dd></div>}
               <div className="flex justify-between"><dt>Livraison</dt><dd>{order.deliveryPending ? "À confirmer" : mad(order.deliveryFee)}</dd></div>
-              <div className="flex justify-between text-base font-semibold text-navy"><dt>Total ({order.paymentMethod.toUpperCase()})</dt><dd>{mad(order.total)}</dd></div>
+              <div className="flex justify-between text-base font-semibold text-ink"><dt>Total ({order.paymentMethod.toUpperCase()})</dt><dd>{mad(order.total)}</dd></div>
             </dl>
           </Card>
           <Card title="Historique">
             <ol className="space-y-3 text-sm">
               {order.history.map((h, i) => (
-                <li key={i} className="flex gap-3"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-cobalt" /><span><strong>{STATUS_LABEL[h.status]}</strong> · {date(h.at)}{h.by ? ` · ${h.by}` : ""}{h.note ? <span className="block text-ink-500">{h.note}</span> : null}</span></li>
+                <li key={i} className="flex gap-3"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-fes" /><span><strong>{STATUS_LABEL[h.status]}</strong> · {date(h.at)}{h.by ? ` · ${h.by}` : ""}{h.note ? <span className="block text-ink-500">{h.note}</span> : null}</span></li>
               ))}
             </ol>
           </Card>
         </div>
         <div className="space-y-6">
           <Card title="Client">
-            <p className="font-medium text-navy">{order.customer.name}</p>
+            <p className="font-medium text-ink">{order.customer.name}</p>
             <p className="mt-1 text-sm">{order.customer.phone}</p>
             <p className="mt-3 text-sm text-ink-600">{order.customer.address}<br />{order.customer.city}</p>
-            {order.customer.notes && <p className="mt-3 border-l-2 border-enamel pl-3 text-sm italic text-ink-600">{order.customer.notes}</p>}
+            {order.customer.notes && <p className="mt-3 border-l-2 border-safran pl-3 text-sm italic text-ink-600">{order.customer.notes}</p>}
             <div className="mt-4 flex gap-2">
-              <a href={`tel:${order.customer.phone}`} className="inline-flex h-10 items-center gap-2 border border-line-strong px-3 text-sm font-semibold text-navy"><Phone className="h-4 w-4" /> Appeler</a>
+              <a href={`tel:${order.customer.phone}`} className="inline-flex h-10 items-center gap-2 border border-line-strong px-3 text-sm font-semibold text-ink"><Phone className="h-4 w-4" /> Appeler</a>
               <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center border border-[#1f7a4d]/40 px-3 text-sm font-semibold text-[#14593a]">WhatsApp</a>
             </div>
           </Card>

@@ -7,7 +7,7 @@ export function Logo({ className, locale = "fr" }: { className?: string; locale?
   return (
     <span
       className={cn(
-        "inline-flex h-[2.5em] items-center rounded-[0.22em] bg-cobalt px-[0.8em] text-porcelain shadow-[inset_0_0_0_0.16em_var(--color-cobalt),inset_0_0_0_0.27em_var(--color-porcelain)]",
+        "inline-flex h-[2.5em] items-center rounded-[0.22em] bg-fes px-[0.8em] text-chaux shadow-[inset_0_0_0_0.16em_var(--color-fes),inset_0_0_0_0.27em_var(--color-chaux)]",
         className,
       )}
     >

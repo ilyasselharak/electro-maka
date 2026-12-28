@@ -54,7 +54,7 @@ export default async function HomePage() {
     <div className="pt-[var(--header-h)]">
       <JsonLd data={[organizationLd(boot.settings), websiteLd(lang)]} />
       {/* The page must keep its h1 even when the hero is switched off in Admin. */}
-      {!order.includes("hero") && <h1 className="container-x pt-12 text-display font-semibold text-navy">{dict.hero.title}</h1>}
+      {!order.includes("hero") && <h1 className="container-x pt-12 text-display font-semibold text-ink">{dict.hero.title}</h1>}
       {order.map((k) => render[k])}
     </div>
   );

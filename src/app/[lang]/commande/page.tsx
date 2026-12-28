@@ -14,7 +14,7 @@ export default async function CheckoutPage() {
   const boot = await getBootstrap();
   return (
     <div className="container-x pb-24 pt-[calc(var(--header-h)+2.25rem)]">
-      <h1 className="mb-8 text-headline font-semibold text-navy">{dict.checkout.title}</h1>
+      <h1 className="mb-8 text-headline font-semibold text-ink">{dict.checkout.title}</h1>
       <Checkout zones={boot.deliveryZones} settings={boot.settings} />
     </div>
   );

@@ -10,9 +10,9 @@ export default function Audit() {
     <>
       <PageHeader title="Journal d'audit" subtitle="Toutes les opérations d'administration (300 dernières)." />
       {!logs ? <TableSkeleton /> : logs.length === 0 ? <Empty>Aucune opération.</Empty> : (
-        <div className="overflow-x-auto border border-line bg-porcelain">
+        <div className="overflow-x-auto border border-line bg-chaux">
           <table className="w-full text-sm">
-            <thead className="bg-porcelain-200 text-left text-xs text-ink-500"><tr><th className="px-4 py-3">Date</th><th className="px-4 py-3">Auteur</th><th className="px-4 py-3">Action</th><th className="px-4 py-3">Objet</th><th className="px-4 py-3">Détails</th></tr></thead>
+            <thead className="bg-chaux-200 text-left text-xs text-ink-500"><tr><th className="px-4 py-3">Date</th><th className="px-4 py-3">Auteur</th><th className="px-4 py-3">Action</th><th className="px-4 py-3">Objet</th><th className="px-4 py-3">Détails</th></tr></thead>
             <tbody>
               {logs.map((l) => (
                 <tr key={l._id} className="border-t border-line align-top">

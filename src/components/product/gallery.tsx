@@ -49,7 +49,7 @@ export function ProductGallery({ product }: { product: Product }) {
               }}
               aria-label={t(im.alt)}
               aria-current={mode === "photos" && i === index}
-              className={cn("relative h-16 w-16 overflow-hidden rounded-[4px] border-2 bg-white sm:h-20 sm:w-20", mode === "photos" && i === index ? "border-cobalt" : "border-transparent hover:border-line-strong")}
+              className={cn("relative h-16 w-16 overflow-hidden rounded-[4px] border-2 bg-white sm:h-20 sm:w-20", mode === "photos" && i === index ? "border-fes" : "border-transparent hover:border-line-strong")}
             >
               <Image src={im.src} alt="" fill sizes="80px" className="object-contain p-1" />
             </button>
@@ -58,7 +58,7 @@ export function ProductGallery({ product }: { product: Product }) {
           modes
             .filter((m) => m !== "photos" || images.length === 1)
             .map((m) => (
-              <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={cn("h-11 rounded-[4px] border px-4 text-[0.92rem] font-medium", mode === m ? "border-cobalt bg-cobalt text-porcelain" : "border-line-strong bg-white text-navy hover:border-cobalt")}>
+              <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={cn("h-11 rounded-[4px] border px-4 text-[0.92rem] font-medium", mode === m ? "border-fes bg-fes text-chaux" : "border-line-strong bg-white text-ink hover:border-fes")}>
                 {dict.product.gallery[m]}
               </button>
             ))}
@@ -82,12 +82,12 @@ function Dimensions({ dims }: { dims: NonNullable<Product["dimensions"]> }) {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center p-6">
       <svg direction="ltr" viewBox="0 0 340 340" className="h-auto w-full max-w-md" role="img" aria-label={`${dict.product.dimensions.width} ${cm(dims.widthMm)}, ${dict.product.dimensions.height} ${cm(dims.heightMm)}, ${dict.product.dimensions.depth} ${cm(dims.depthMm)}`}>
-        <g fill="none" stroke="#0b1636" strokeWidth="1.2">
-          <rect x={ox} y={oy} width={W} height={H} fill="#f2f5fa" />
-          <path d={`M${ox} ${oy} l${D} ${-D * 0.6} h${W} v${H} l${-D} ${D * 0.6}`} fill="#dfe6f8" />
+        <g fill="none" stroke="#16211e" strokeWidth="1.2">
+          <rect x={ox} y={oy} width={W} height={H} fill="#f5f8f6" />
+          <path d={`M${ox} ${oy} l${D} ${-D * 0.6} h${W} v${H} l${-D} ${D * 0.6}`} fill="#ddece5" />
           <path d={`M${ox + W} ${oy} l${D} ${-D * 0.6}`} />
         </g>
-        <g stroke="#1b3fae" strokeWidth="1" fill="#15328c" fontSize="11" fontFamily="inherit">
+        <g stroke="#0e5a47" strokeWidth="1" fill="#0a4537" fontSize="11" fontFamily="inherit">
           <line x1={ox} y1={oy + H + 18} x2={ox + W} y2={oy + H + 18} />
           <line x1={ox} y1={oy + H + 13} x2={ox} y2={oy + H + 23} />
           <line x1={ox + W} y1={oy + H + 13} x2={ox + W} y2={oy + H + 23} />
@@ -108,7 +108,7 @@ function Dimensions({ dims }: { dims: NonNullable<Product["dimensions"]> }) {
         ].map(([l, v]) => (
           <div key={l as string}>
             <dt className="text-[0.7rem] text-ink-500">{l}</dt>
-            <dd className="mt-1 font-semibold tabular-nums text-navy">{cm(v as number)}</dd>
+            <dd className="mt-1 font-semibold tabular-nums text-ink">{cm(v as number)}</dd>
           </div>
         ))}
       </dl>
@@ -153,18 +153,18 @@ function Lightbox({ images, start, onClose, t }: { images: ProductImage[]; start
       }}
     >
       <Image src={img.src} alt={t(img.alt)} fill sizes="100vw" quality={90} className="object-contain" />
-      <button type="button" onClick={onClose} autoFocus className="absolute end-4 top-4 grid h-12 w-12 place-items-center rounded-[4px] bg-porcelain-200 text-navy hover:bg-cobalt-100" aria-label="Fermer">
+      <button type="button" onClick={onClose} autoFocus className="absolute end-4 top-4 grid h-12 w-12 place-items-center rounded-[4px] bg-chaux-200 text-ink hover:bg-menthe" aria-label="Fermer">
         <X className="h-5 w-5" />
       </button>
       {n > 1 && (
         <>
-          <button type="button" onClick={() => go(-1)} className="absolute start-4 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-[4px] bg-porcelain-200 text-navy hover:bg-cobalt-100" aria-label="Précédent">
+          <button type="button" onClick={() => go(-1)} className="absolute start-4 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-[4px] bg-chaux-200 text-ink hover:bg-menthe" aria-label="Précédent">
             <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
           </button>
-          <button type="button" onClick={() => go(1)} className="absolute end-4 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-[4px] bg-porcelain-200 text-navy hover:bg-cobalt-100" aria-label="Suivant">
+          <button type="button" onClick={() => go(1)} className="absolute end-4 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-[4px] bg-chaux-200 text-ink hover:bg-menthe" aria-label="Suivant">
             <ChevronRight className="h-5 w-5 rtl:rotate-180" />
           </button>
-          <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-sm font-semibold tabular-nums text-navy" dir="ltr">
+          <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-sm font-semibold tabular-nums text-ink" dir="ltr">
             {i + 1} / {n}
           </p>
         </>

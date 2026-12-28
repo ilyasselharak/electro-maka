@@ -106,7 +106,7 @@ export function ExplodedFigure({ machine, heading: Heading = "h2", className }: 
   return (
     <section className={cn("grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]", className)} aria-labelledby={`atelier-${machine.id}`}>
       <div>
-        <div ref={root} className="plaque on-cobalt aspect-square overflow-hidden rounded-[6px]" dir="ltr">
+        <div ref={root} className="panel-3d on-fes aspect-square overflow-hidden rounded-[6px]" dir="ltr">
           <Image
             src={`/images/atelier/${machine.id}-open.webp`}
             alt={`${t(machine.title)} : ${dict.inside.view}`}
@@ -136,7 +136,7 @@ export function ExplodedFigure({ machine, heading: Heading = "h2", className }: 
               style={{ left: `${fixed[p.id]?.[0] ?? 50}%`, top: `${fixed[p.id]?.[1] ?? 50}%`, transform: "translate(-50%, -50%)" }}
               className={cn(
                 "absolute grid h-7 w-7 place-items-center rounded-full border-2 text-[0.8rem] font-semibold tabular-nums before:absolute before:-inset-2 before:content-['']",
-                active === p.id ? "z-10 border-navy bg-enamel text-navy" : "border-porcelain bg-navy text-porcelain",
+                active === p.id ? "z-10 border-ink bg-safran text-ink" : "border-chaux bg-ink text-chaux",
               )}
             >
               {i + 1}
@@ -161,7 +161,7 @@ export function ExplodedFigure({ machine, heading: Heading = "h2", className }: 
         </div>
       </div>
       <div>
-        <Heading id={`atelier-${machine.id}`} className="text-headline font-semibold text-navy">
+        <Heading id={`atelier-${machine.id}`} className="text-headline font-semibold text-ink">
           {t(machine.title)}
         </Heading>
         <p className="mt-4 max-w-[46ch] text-[1.05rem] leading-relaxed text-ink-600">{t(machine.intro)}</p>
@@ -174,9 +174,9 @@ export function ExplodedFigure({ machine, heading: Heading = "h2", className }: 
               onClick={() => pick(active === p.id ? null : p.id)}
               className={cn("grid cursor-default grid-cols-[2.2rem_1fr] border-b border-line py-3 transition-colors", active === p.id && "bg-white")}
             >
-              <span className={cn("grid h-6 w-6 place-items-center rounded-full text-[0.78rem] font-semibold tabular-nums", active === p.id ? "bg-enamel text-navy" : "bg-navy text-porcelain")}>{i + 1}</span>
+              <span className={cn("grid h-6 w-6 place-items-center rounded-full text-[0.78rem] font-semibold tabular-nums", active === p.id ? "bg-safran text-ink" : "bg-ink text-chaux")}>{i + 1}</span>
               <span>
-                <strong className="block font-semibold text-navy">{t(p.name)}</strong>
+                <strong className="block font-semibold text-ink">{t(p.name)}</strong>
                 <span className="mt-0.5 block text-[0.95rem] leading-relaxed text-ink-600">{t(p.text)}</span>
               </span>
             </li>

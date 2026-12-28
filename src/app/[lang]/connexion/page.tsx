@@ -13,7 +13,7 @@ export default async function SignInPage() {
   return (
     <div className="container-x grid min-h-[80vh] place-items-center pb-24 pt-[calc(var(--header-h)+2.25rem)]">
       <div className="w-full max-w-md">
-        <h1 className="mb-10 text-center text-headline font-semibold text-navy">{dict.account.title}</h1>
+        <h1 className="mb-10 text-center text-headline font-semibold text-ink">{dict.account.title}</h1>
         <Suspense>
           <AuthForm />
         </Suspense>

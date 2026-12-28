@@ -49,7 +49,7 @@ export function UploadButton({ accept, onUploaded, label = "Téléverser", multi
           e.target.value = "";
         }}
       />
-      <button type="button" onClick={() => input.current?.click()} disabled={busy} className="inline-flex h-10 items-center gap-2 border border-dashed border-cobalt/40 px-4 text-sm font-semibold text-navy hover:border-cobalt disabled:opacity-50">
+      <button type="button" onClick={() => input.current?.click()} disabled={busy} className="inline-flex h-10 items-center gap-2 border border-dashed border-fes/40 px-4 text-sm font-semibold text-ink hover:border-fes disabled:opacity-50">
         <Upload className="h-4 w-4" /> {busy ? "Envoi…" : label}
       </button>
     </>

@@ -21,22 +21,22 @@ function Orders() {
       <PageHeader title="Commandes" subtitle="Les commandes en attente doivent être confirmées par téléphone." />
       <div className="mb-5 flex flex-wrap gap-2">
         {[undefined, "pending", "confirmed", "shipped", "delivered", "cancelled", "returned"].map((s) => (
-          <button key={s ?? "all"} type="button" onClick={() => router.replace(s ? `/admin/commandes?status=${s}` : "/admin/commandes")} className={cn("h-9 px-3 text-sm font-semibold", status === s ? "bg-cobalt text-porcelain" : "border border-line-strong text-navy")}>
+          <button key={s ?? "all"} type="button" onClick={() => router.replace(s ? `/admin/commandes?status=${s}` : "/admin/commandes")} className={cn("h-9 px-3 text-sm font-semibold", status === s ? "bg-fes text-chaux" : "border border-line-strong text-ink")}>
             {s ? STATUS_LABEL[s] : "Toutes"}
           </button>
         ))}
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="N°, nom, téléphone, ville…" aria-label="Rechercher" className="ms-auto h-9 w-64 border border-line-strong bg-white/60 px-3 text-sm focus:border-cobalt focus:outline-none" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="N°, nom, téléphone, ville…" aria-label="Rechercher" className="ms-auto h-9 w-64 border border-line-strong bg-white/60 px-3 text-sm focus:border-fes focus:outline-none" />
       </div>
       {!orders ? <TableSkeleton /> : orders.length === 0 ? <Empty>Aucune commande.</Empty> : (
-        <div className="overflow-x-auto border border-line bg-porcelain">
+        <div className="overflow-x-auto border border-line bg-chaux">
           <table className="w-full min-w-[760px] text-sm">
-            <thead className="bg-porcelain-200 text-left text-xs text-ink-500">
+            <thead className="bg-chaux-200 text-left text-xs text-ink-500">
               <tr><th className="px-4 py-3">N°</th><th className="px-4 py-3">Date</th><th className="px-4 py-3">Client</th><th className="px-4 py-3">Ville</th><th className="px-4 py-3">Articles</th><th className="px-4 py-3">Paiement</th><th className="px-4 py-3 text-right">Total</th><th className="px-4 py-3">Statut</th></tr>
             </thead>
             <tbody>
               {orders.map((o) => (
-                <tr key={o.id} className="border-t border-line hover:bg-cobalt/[0.03]">
-                  <td className="px-4 py-3 font-semibold text-navy"><Link href={`/admin/commandes/${o.id}`} className="hover:underline">{o.number}</Link></td>
+                <tr key={o.id} className="border-t border-line hover:bg-fes/[0.03]">
+                  <td className="px-4 py-3 font-semibold text-ink"><Link href={`/admin/commandes/${o.id}`} className="hover:underline">{o.number}</Link></td>
                   <td className="px-4 py-3 text-ink-600">{date(o.createdAt)}</td>
                   <td className="px-4 py-3">{o.customer.name}<span className="block text-xs text-ink-500">{o.customer.phone}</span></td>
                   <td className="px-4 py-3">{o.customer.city}</td>

@@ -101,22 +101,22 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
 
       <div className="container-x grid gap-14 border-t border-line py-14 sm:py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <section aria-labelledby="desc-title">
-          <h2 id="desc-title" className="text-title font-semibold text-navy">{dict.product.description}</h2>
+          <h2 id="desc-title" className="text-title font-semibold text-ink">{dict.product.description}</h2>
           <div className="prose-maka mt-6 max-w-xl">
             <RichText text={p.description[locale]} as="h3" />
           </div>
         </section>
         <section aria-labelledby="specs-title">
-          <h2 id="specs-title" className="text-title font-semibold text-navy">{dict.product.specs}</h2>
+          <h2 id="specs-title" className="text-title font-semibold text-ink">{dict.product.specs}</h2>
           <div className="mt-6 space-y-8">
             {groupSpecs(p.specs, locale).map(([group, rows]) => (
               <table key={group} className="w-full text-[0.97rem]">
-                <caption className="mb-1 border-b border-line-strong pb-2 text-start text-[1rem] font-semibold text-navy">{group}</caption>
+                <caption className="mb-1 border-b border-line-strong pb-2 text-start text-[1rem] font-semibold text-ink">{group}</caption>
                 <tbody>
                   {rows.map((s) => (
                     <tr key={s.label.fr} className="border-b border-line">
                       <th scope="row" className="w-1/2 py-3 pe-4 text-start font-normal text-ink-600">{s.label[locale]}</th>
-                      <td className="py-3 font-medium text-navy">{s.value[locale]}</td>
+                      <td className="py-3 font-medium text-ink">{s.value[locale]}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -128,13 +128,13 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
 
       {reviews.length > 0 && (
         <section className="container-x pb-20" aria-labelledby="reviews-title">
-          <h2 id="reviews-title" className="text-title font-semibold text-navy">{locale === "ar" ? "آراء العملاء" : "Avis clients"}</h2>
+          <h2 id="reviews-title" className="text-title font-semibold text-ink">{locale === "ar" ? "آراء العملاء" : "Avis clients"}</h2>
           <ul className="mt-8 grid gap-6 md:grid-cols-2">
             {reviews.map((r, i) => (
               <li key={i} className="border border-line p-6">
-                <p className="text-cobalt" aria-label={`${r.rating}/5`}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
+                <p className="text-fes" aria-label={`${r.rating}/5`}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
                 <p className="mt-3 text-[0.95rem] text-ink-600">{r.text}</p>
-                <p className="mt-4 text-xs font-semibold text-navy">{r.author}{r.verified ? ` · ${locale === "ar" ? "شراء مؤكد" : "Achat vérifié"}` : ""}</p>
+                <p className="mt-4 text-xs font-semibold text-ink">{r.author}{r.verified ? ` · ${locale === "ar" ? "شراء مؤكد" : "Achat vérifié"}` : ""}</p>
               </li>
             ))}
           </ul>
@@ -142,13 +142,13 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
       )}
 
       {p.faq.length > 0 && (
-        <section className="border-t border-line bg-porcelain-200 py-20" aria-labelledby="faq-title">
+        <section className="border-t border-line bg-chaux-200 py-20" aria-labelledby="faq-title">
           <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-            <h2 id="faq-title" className="text-title font-semibold text-navy">{dict.product.faq}</h2>
+            <h2 id="faq-title" className="text-title font-semibold text-ink">{dict.product.faq}</h2>
             <div className="divide-y divide-line border-y border-line">
               {p.faq.map((f) => (
                 <details key={f.q.fr} className="group py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[1rem] font-medium text-navy">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[1rem] font-medium text-ink">
                     {f.q[locale]}
                     <span className="text-xl font-light transition group-open:rotate-45" aria-hidden>+</span>
                   </summary>
@@ -162,7 +162,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
 
       {related.length > 0 && (
         <section className="container-x py-20" aria-labelledby="related-title">
-          <h2 id="related-title" className="mb-10 text-title font-semibold text-navy">{dict.product.related}</h2>
+          <h2 id="related-title" className="mb-10 text-title font-semibold text-ink">{dict.product.related}</h2>
           <ProductGrid products={related} brands={boot.brands} whatsapp={boot.settings.whatsapp} listName="related" rail />
         </section>
       )}

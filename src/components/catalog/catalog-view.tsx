@@ -61,10 +61,10 @@ export async function CatalogResults({
         {slice.length === 0 ? (
           emptyNode ?? (
             <div className="flex flex-col items-center border border-line-strong bg-white px-6 py-20 text-center">
-              <SearchX className="h-8 w-8 text-cobalt" strokeWidth={1.3} />
-              <p className="mt-5 text-lg font-medium text-navy">{dict.catalog.empty}</p>
+              <SearchX className="h-8 w-8 text-fes" strokeWidth={1.3} />
+              <p className="mt-5 text-lg font-medium text-ink">{dict.catalog.empty}</p>
               <p className="mt-2 max-w-sm text-sm text-ink-600">{dict.catalog.emptyHint}</p>
-              <Link href={localePath(locale, basePath)} className="mt-6 text-sm font-semibold text-cobalt hover:underline">{dict.catalog.clear}</Link>
+              <Link href={localePath(locale, basePath)} className="mt-6 text-sm font-semibold text-fes hover:underline">{dict.catalog.clear}</Link>
             </div>
           )
         ) : (
@@ -73,7 +73,7 @@ export async function CatalogResults({
         {pages > 1 && (
           <nav aria-label="Pagination" className="mt-16 flex items-center justify-center gap-1.5">
             {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-              <Link key={n} href={pageHref(n)} aria-current={n === page ? "page" : undefined} className={cn("grid h-11 w-11 place-items-center rounded-[4px] font-semibold tabular-nums", n === page ? "bg-cobalt text-porcelain" : "text-navy hover:bg-cobalt/5")}>
+              <Link key={n} href={pageHref(n)} aria-current={n === page ? "page" : undefined} className={cn("grid h-11 w-11 place-items-center rounded-[4px] font-semibold tabular-nums", n === page ? "bg-fes text-chaux" : "text-ink hover:bg-fes/5")}>
                 {n}
               </Link>
             ))}
@@ -99,7 +99,7 @@ export function CatalogSkeleton() {
 export function PageIntro({ title, text }: { title: string; text?: string }) {
   return (
     <header className="mb-10 grid gap-x-14 gap-y-4 lg:grid-cols-[1fr_1fr] lg:items-end">
-      <h1 className="text-headline font-semibold text-navy">{title}</h1>
+      <h1 className="text-headline font-semibold text-ink">{title}</h1>
       {text && <p className="max-w-[62ch] leading-relaxed text-ink-600">{text}</p>}
     </header>
   );

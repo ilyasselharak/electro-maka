@@ -39,17 +39,17 @@ export function AnalyticsScripts({ ga4, gtm, metaPixel }: { ga4?: string; gtm?: 
   return (
     <>
       {consent === null && configured && (
-        <div role="region" aria-label="Cookies" className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl border border-line bg-porcelain p-5 shadow-[var(--shadow-lift)] sm:inset-x-auto sm:end-6 sm:bottom-6">
+        <div role="region" aria-label="Cookies" className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl border border-line bg-chaux p-5 shadow-[var(--shadow-lift)] sm:inset-x-auto sm:end-6 sm:bottom-6">
           <p className="text-sm text-ink-600">
             {locale === "ar"
               ? "نستعمل ملفات تعريف الارتباط لقياس الزيارات وتحسين المتجر. لا تتم مشاركة أي معلومات شخصية."
               : "Nous utilisons des cookies de mesure d'audience pour améliorer la boutique. Aucune donnée personnelle n'est partagée."}
           </p>
           <div className="mt-4 flex gap-2">
-            <button type="button" onClick={() => decide("granted")} className="h-10 bg-cobalt px-5 text-sm font-semibold text-porcelain">
+            <button type="button" onClick={() => decide("granted")} className="h-10 bg-fes px-5 text-sm font-semibold text-chaux">
               {locale === "ar" ? "قبول" : "Accepter"}
             </button>
-            <button type="button" onClick={() => decide("denied")} className="h-10 border border-line-strong px-5 text-sm font-semibold text-navy">
+            <button type="button" onClick={() => decide("denied")} className="h-10 border border-line-strong px-5 text-sm font-semibold text-ink">
               {locale === "ar" ? "رفض" : "Refuser"}
             </button>
           </div>

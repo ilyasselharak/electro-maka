@@ -34,7 +34,7 @@ export function Checkout(props: Props) {
   if (!items.length)
     return (
       <div className="flex flex-col items-center py-24 text-center">
-        <p className="text-xl font-medium text-navy">{dict.cart.empty}</p>
+        <p className="text-xl font-medium text-ink">{dict.cart.empty}</p>
         <Link href={href("/boutique")} className={buttonClass("primary", "md", "mt-8")}>{dict.cart.emptyCta}</Link>
       </div>
     );
@@ -139,13 +139,13 @@ function CheckoutForm({
   };
 
   const err = (k: string) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `co-${k}-error` } : {});
-  const radio = (checked: boolean, disabled?: boolean) => cn("flex cursor-pointer gap-4 rounded-[4px] border-2 bg-white p-4 transition-colors", checked ? "border-cobalt" : "border-line-strong hover:border-cobalt/50", disabled && "cursor-not-allowed opacity-50");
+  const radio = (checked: boolean, disabled?: boolean) => cn("flex cursor-pointer gap-4 rounded-[4px] border-2 bg-white p-4 transition-colors", checked ? "border-fes" : "border-line-strong hover:border-fes/50", disabled && "cursor-not-allowed opacity-50");
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
       <div className="space-y-12">
         <section aria-labelledby="co-contact">
-          <h2 id="co-contact" className="text-title font-semibold text-navy">{dict.checkout.contact}</h2>
+          <h2 id="co-contact" className="text-title font-semibold text-ink">{dict.checkout.contact}</h2>
           <p className="mt-2 text-sm text-ink-500">{dict.checkout.guest}</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             <Field label={dict.checkout.name} htmlFor="co-name" error={errors.name} className="sm:col-span-2">
@@ -179,20 +179,20 @@ function CheckoutForm({
         </section>
 
         <section aria-labelledby="co-pay">
-          <h2 id="co-pay" className="text-title font-semibold text-navy">{dict.checkout.payment}</h2>
+          <h2 id="co-pay" className="text-title font-semibold text-ink">{dict.checkout.payment}</h2>
           <div className="mt-6 grid gap-3" role="radiogroup" aria-labelledby="co-pay">
             <label className={radio(method === "cod", !codAvailable)}>
-              <input type="radio" name="payment" value="cod" className="mt-1 accent-cobalt" checked={method === "cod"} disabled={!codAvailable} onChange={() => setPayment("cod")} />
+              <input type="radio" name="payment" value="cod" className="mt-1 accent-fes" checked={method === "cod"} disabled={!codAvailable} onChange={() => setPayment("cod")} />
               <span>
-                <span className="block font-semibold text-navy">{dict.checkout.cod}</span>
+                <span className="block font-semibold text-ink">{dict.checkout.cod}</span>
                 <span className="mt-1 block text-sm text-ink-600">{codAvailable ? dict.checkout.codText : dict.checkout.codUnavailable}</span>
               </span>
             </label>
             {transferAvailable && (
               <label className={radio(method === "transfer")}>
-                <input type="radio" name="payment" value="transfer" className="mt-1 accent-cobalt" checked={method === "transfer"} onChange={() => setPayment("transfer")} />
+                <input type="radio" name="payment" value="transfer" className="mt-1 accent-fes" checked={method === "transfer"} onChange={() => setPayment("transfer")} />
                 <span>
-                  <span className="block font-semibold text-navy">{dict.checkout.transfer}</span>
+                  <span className="block font-semibold text-ink">{dict.checkout.transfer}</span>
                   <span className="mt-1 block text-sm text-ink-600">{dict.checkout.transferText}</span>
                 </span>
               </label>
@@ -203,27 +203,27 @@ function CheckoutForm({
 
       <aside className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start" aria-labelledby="co-summary">
         <div className="rounded-[6px] border border-line bg-white p-5 sm:p-7">
-          <h2 id="co-summary" className="text-lg font-semibold text-navy">{dict.checkout.summary}</h2>
+          <h2 id="co-summary" className="text-lg font-semibold text-ink">{dict.checkout.summary}</h2>
           <ul className="mt-6 divide-y divide-line">
             {items.map((i) => (
               <li key={i.sku} className={cn("flex gap-4 py-4", quote?.unavailable.includes(i.sku) && "opacity-60")}>
                 <span className="relative h-20 w-20 shrink-0 bg-white">
                   {i.image && <Image src={i.image} alt="" fill sizes="80px" className="object-contain" />}
-                  <span className="absolute end-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-navy px-1 text-[0.75rem] font-semibold text-porcelain">{i.qty}</span>
+                  <span className="absolute end-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[0.75rem] font-semibold text-chaux">{i.qty}</span>
                 </span>
-                <span className="min-w-0 flex-1 text-[0.88rem] font-medium leading-snug text-navy">
+                <span className="min-w-0 flex-1 text-[0.88rem] font-medium leading-snug text-ink">
                   {t(i.name)}
                   {quote?.unavailable.includes(i.sku) && <span className="mt-1 block text-xs text-danger">{dict.product.outOfStock}</span>}
                 </span>
-                <span className="text-[0.9rem] font-semibold tabular-nums text-navy">{formatMAD(i.unitPrice * i.qty, locale)}</span>
+                <span className="text-[0.9rem] font-semibold tabular-nums text-ink">{formatMAD(i.unitPrice * i.qty, locale)}</span>
               </li>
             ))}
           </ul>
 
           <div className="mt-4 flex gap-2 border-t border-line pt-5">
             <label htmlFor="co-coupon" className="sr-only">{dict.checkout.coupon}</label>
-            <input id="co-coupon" value={couponInput} onChange={(e) => setCouponInput(e.target.value.toUpperCase())} placeholder={dict.checkout.coupon} className="h-11 min-w-0 flex-1 rounded-[4px] border border-line-strong bg-white px-3 focus:border-cobalt focus:outline-none" dir="ltr" />
-            <button type="button" disabled={!submit || !couponInput.trim()} onClick={() => setCoupon?.(couponInput.trim() || undefined)} className="h-11 rounded-[4px] border-2 border-cobalt px-4 text-[0.95rem] font-semibold text-cobalt hover:bg-cobalt hover:text-porcelain disabled:opacity-40">
+            <input id="co-coupon" value={couponInput} onChange={(e) => setCouponInput(e.target.value.toUpperCase())} placeholder={dict.checkout.coupon} className="h-11 min-w-0 flex-1 rounded-[4px] border border-line-strong bg-white px-3 focus:border-fes focus:outline-none" dir="ltr" />
+            <button type="button" disabled={!submit || !couponInput.trim()} onClick={() => setCoupon?.(couponInput.trim() || undefined)} className="h-11 rounded-[4px] border-2 border-fes px-4 text-[0.95rem] font-semibold text-fes hover:bg-fes hover:text-chaux disabled:opacity-40">
               {dict.checkout.applyCoupon}
             </button>
           </div>
@@ -231,11 +231,11 @@ function CheckoutForm({
 
           <dl className="mt-5 space-y-2.5 text-[0.92rem]">
             <div className="flex justify-between"><dt className="text-ink-600">{dict.cart.subtotal}</dt><dd className="tabular-nums">{formatMAD(totals.subtotal, locale)}</dd></div>
-            {totals.discount > 0 && <div className="flex justify-between text-cobalt"><dt>{dict.checkout.discount}{quote?.couponLabel ? ` · ${quote.couponLabel}` : ""}</dt><dd className="tabular-nums">−{formatMAD(totals.discount, locale)}</dd></div>}
+            {totals.discount > 0 && <div className="flex justify-between text-fes"><dt>{dict.checkout.discount}{quote?.couponLabel ? ` · ${quote.couponLabel}` : ""}</dt><dd className="tabular-nums">−{formatMAD(totals.discount, locale)}</dd></div>}
             <div className="flex justify-between"><dt className="text-ink-600">{dict.checkout.deliveryFee}</dt><dd className="tabular-nums">{!zone ? "—" : totals.deliveryPending ? dict.checkout.feePending : totals.deliveryFee === 0 ? dict.checkout.free : formatMAD(totals.deliveryFee, locale)}</dd></div>
-            <div className="flex items-baseline justify-between border-t border-line pt-4"><dt className="font-semibold text-navy">{totals.deliveryPending ? dict.checkout.totalPending : dict.checkout.total}</dt><dd className="text-2xl font-semibold tabular-nums text-navy">{formatMAD(totals.total, locale)}</dd></div>
+            <div className="flex items-baseline justify-between border-t border-line pt-4"><dt className="font-semibold text-ink">{totals.deliveryPending ? dict.checkout.totalPending : dict.checkout.total}</dt><dd className="text-2xl font-semibold tabular-nums text-ink">{formatMAD(totals.total, locale)}</dd></div>
           </dl>
-          {zone && totals.deliveryPending && <p className="mt-4 rounded-[4px] bg-cobalt-100 p-3 text-[0.92rem] leading-relaxed text-navy">{dict.checkout.feePendingText}</p>}
+          {zone && totals.deliveryPending && <p className="mt-4 rounded-[4px] bg-menthe p-3 text-[0.92rem] leading-relaxed text-ink">{dict.checkout.feePendingText}</p>}
 
           {(serverError || quoteError) && <p className="mt-5 border border-danger/30 bg-danger/5 p-3 text-sm text-danger" role="alert">{serverError ?? quoteError}</p>}
 

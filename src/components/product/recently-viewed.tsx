@@ -23,14 +23,14 @@ export function RecentlyViewed({ exclude }: { exclude?: string }) {
   if (!items.length) return null;
   return (
     <section className="container-x py-14" aria-labelledby="recent-title">
-      <h2 id="recent-title" className="text-title font-semibold text-navy">{dict.product.recent}</h2>
+      <h2 id="recent-title" className="text-title font-semibold text-ink">{dict.product.recent}</h2>
       <ul className="no-scrollbar mt-8 flex gap-4 overflow-x-auto pb-2">
         {items.map((d) => (
           <li key={d.id} className="w-40 shrink-0 sm:w-48">
             <Link href={href(`/produit/${d.slug}`)} className="group block">
               <span className="relative block aspect-square overflow-hidden border border-line bg-white">{d.image && <Image src={d.image} alt="" fill sizes="192px" className="object-contain p-3" />}</span>
-              <span className="mt-3 block text-[0.85rem] font-medium leading-snug text-navy group-hover:underline">{t(d.name)}</span>
-              <span className="mt-1 block text-[0.85rem] font-semibold tabular-nums text-navy">{formatMAD(d.price, locale)}</span>
+              <span className="mt-3 block text-[0.85rem] font-medium leading-snug text-ink group-hover:underline">{t(d.name)}</span>
+              <span className="mt-1 block text-[0.85rem] font-semibold tabular-nums text-ink">{formatMAD(d.price, locale)}</span>
             </Link>
           </li>
         ))}

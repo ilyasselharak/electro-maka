@@ -38,11 +38,11 @@ export default function Blog() {
           </div>
         </Card>
       ) : (
-        <ul className="divide-y divide-line border border-line bg-porcelain">
+        <ul className="divide-y divide-line border border-line bg-chaux">
           {posts.map((p) => (
             <li key={p._id} className="flex items-center justify-between gap-4 px-5 py-4">
               <button type="button" className="text-left" onClick={() => { const { _id, _creationTime, updatedAt, ...rest } = p; setD({ ...rest, id: _id }); }}>
-                <span className="font-medium text-navy hover:underline">{p.title.fr}</span>
+                <span className="font-medium text-ink hover:underline">{p.title.fr}</span>
                 <span className="block text-sm text-ink-500" dir="rtl">{p.title.ar}</span>
               </button>
               <StatusBadge status={p.status === "published" ? "active" : "draft"} />

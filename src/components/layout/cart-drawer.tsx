@@ -31,7 +31,7 @@ export function CartDrawer({ whatsapp }: { whatsapp: string }) {
           <div className="space-y-4">
             <div className="flex items-baseline justify-between">
               <span className="text-sm text-ink-600">{dict.cart.subtotal}</span>
-              <span className="text-xl font-semibold tabular-nums text-navy">{formatMAD(subtotal, locale)}</span>
+              <span className="text-xl font-semibold tabular-nums text-ink">{formatMAD(subtotal, locale)}</span>
             </div>
             <p className="text-xs text-ink-500">
               {dict.cart.delivery} : {dict.cart.deliveryCalc}
@@ -64,7 +64,7 @@ export function CartDrawer({ whatsapp }: { whatsapp: string }) {
     >
       {list.length === 0 ? (
         <div className="flex h-full flex-col items-center justify-center px-8 py-20 text-center">
-          <p className="text-lg font-medium text-navy">{dict.cart.empty}</p>
+          <p className="text-lg font-medium text-ink">{dict.cart.empty}</p>
           <Link href={href("/boutique")} onClick={close} className={buttonClass("outline", "md", "mt-8")}>
             {dict.cart.emptyCta}
           </Link>
@@ -77,7 +77,7 @@ export function CartDrawer({ whatsapp }: { whatsapp: string }) {
                 {i.image && <Image src={i.image} alt="" fill sizes="96px" className="object-contain p-1.5" />}
               </Link>
               <div className="flex min-w-0 flex-1 flex-col">
-                <Link href={href(`/produit/${i.slug}`)} onClick={close} className="text-[0.92rem] font-medium leading-snug text-navy hover:underline">
+                <Link href={href(`/produit/${i.slug}`)} onClick={close} className="text-[0.92rem] font-medium leading-snug text-ink hover:underline">
                   {t(i.name)}
                 </Link>
                 <span className="mt-1 text-xs text-ink-500" dir="ltr">
@@ -85,17 +85,17 @@ export function CartDrawer({ whatsapp }: { whatsapp: string }) {
                 </span>
                 <div className="mt-auto flex items-center justify-between pt-3">
                   <div className="flex h-10 items-center rounded-[4px] border border-line-strong" role="group" aria-label={dict.product.quantity}>
-                    <button type="button" onClick={() => setQty(i.sku, i.qty - 1)} disabled={i.qty <= 1} className="grid h-full w-10 place-items-center text-navy disabled:opacity-30" aria-label="−1">
+                    <button type="button" onClick={() => setQty(i.sku, i.qty - 1)} disabled={i.qty <= 1} className="grid h-full w-10 place-items-center text-ink disabled:opacity-30" aria-label="−1">
                       <Minus className="h-3.5 w-3.5" />
                     </button>
                     <span className="w-7 text-center text-sm font-semibold tabular-nums" aria-live="polite">
                       {i.qty}
                     </span>
-                    <button type="button" onClick={() => setQty(i.sku, i.qty + 1)} disabled={i.qty >= 10} className="grid h-full w-10 place-items-center text-navy disabled:opacity-30" aria-label="+1">
+                    <button type="button" onClick={() => setQty(i.sku, i.qty + 1)} disabled={i.qty >= 10} className="grid h-full w-10 place-items-center text-ink disabled:opacity-30" aria-label="+1">
                       <Plus className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <span className="text-[0.95rem] font-semibold tabular-nums text-navy">{formatMAD(i.unitPrice * i.qty, locale)}</span>
+                  <span className="text-[0.95rem] font-semibold tabular-nums text-ink">{formatMAD(i.unitPrice * i.qty, locale)}</span>
                 </div>
               </div>
               <button
@@ -104,7 +104,7 @@ export function CartDrawer({ whatsapp }: { whatsapp: string }) {
                   remove(i.sku);
                   track("remove_from_cart", { value: i.unitPrice * i.qty, items: [{ item_id: i.sku, item_name: i.name.fr, price: i.unitPrice, quantity: i.qty }] });
                 }}
-                className="-me-2 grid h-9 w-9 shrink-0 place-items-center self-start rounded-[4px] text-ink-500 hover:bg-cobalt-100 hover:text-danger"
+                className="-me-2 grid h-9 w-9 shrink-0 place-items-center self-start rounded-[4px] text-ink-500 hover:bg-menthe hover:text-danger"
                 aria-label={`${dict.cart.remove} ${t(i.name)}`}
               >
                 <Trash2 className="h-4 w-4" strokeWidth={1.5} />

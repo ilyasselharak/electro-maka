@@ -82,10 +82,10 @@ export function SearchOverlay({ open, onClose, categories }: { open: boolean; on
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-[90] overflow-y-auto bg-porcelain" dir={locale === "ar" ? "rtl" : "ltr"} role="dialog" aria-modal="true" aria-label={dict.search.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+        <motion.div className="fixed inset-0 z-[90] overflow-y-auto bg-chaux" dir={locale === "ar" ? "rtl" : "ltr"} role="dialog" aria-modal="true" aria-label={dict.search.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
           <div className="container-x py-5 sm:py-8">
-            <div className="flex items-center gap-3 border-b-4 border-cobalt pb-3">
-              <Search className="h-6 w-6 shrink-0 text-navy" strokeWidth={1.5} />
+            <div className="flex items-center gap-3 border-b-4 border-fes pb-3">
+              <Search className="h-6 w-6 shrink-0 text-ink" strokeWidth={1.5} />
               <input
                 ref={input}
                 type="search"
@@ -115,9 +115,9 @@ export function SearchOverlay({ open, onClose, categories }: { open: boolean; on
                 aria-activedescendant={active >= 0 ? `sr-${active}` : undefined}
                 autoComplete="off"
                 enterKeyHint="search"
-                className="min-w-0 flex-1 bg-transparent text-[1.35rem] font-medium text-navy placeholder:text-ink-500/70 focus:outline-none sm:text-[2.2rem]"
+                className="min-w-0 flex-1 bg-transparent text-[1.35rem] font-medium text-ink placeholder:text-ink-500/70 focus:outline-none sm:text-[2.2rem]"
               />
-              <button type="button" onClick={onClose} className="grid h-11 w-11 shrink-0 place-items-center rounded-[4px] text-navy hover:bg-cobalt-100" aria-label={dict.nav.close}>
+              <button type="button" onClick={onClose} className="grid h-11 w-11 shrink-0 place-items-center rounded-[4px] text-ink hover:bg-menthe" aria-label={dict.nav.close}>
                 <X className="h-6 w-6" strokeWidth={1.5} />
               </button>
             </div>
@@ -127,7 +127,7 @@ export function SearchOverlay({ open, onClose, categories }: { open: boolean; on
                 <p className="label">{dict.search.suggestions}</p>
                 <div className="mt-5 flex flex-wrap gap-2.5">
                   {POPULAR[locale].map((s) => (
-                    <button key={s} type="button" onClick={() => { setQ(s); setActive(-1); }} className="min-h-11 rounded-[4px] border border-line-strong bg-white px-4 text-[0.95rem] text-navy hover:border-cobalt hover:text-cobalt">
+                    <button key={s} type="button" onClick={() => { setQ(s); setActive(-1); }} className="min-h-11 rounded-[4px] border border-line-strong bg-white px-4 text-[0.95rem] text-ink hover:border-fes hover:text-fes">
                       {s}
                     </button>
                   ))}
@@ -140,7 +140,7 @@ export function SearchOverlay({ open, onClose, categories }: { open: boolean; on
                         <span className="relative h-12 w-12 shrink-0 overflow-hidden bg-white">
                           <Image src={c.image} alt="" fill sizes="48px" className="object-contain" />
                         </span>
-                        <span className="text-[0.88rem] font-medium text-navy group-hover:underline">{t(c.name)}</span>
+                        <span className="text-[0.88rem] font-medium text-ink group-hover:underline">{t(c.name)}</span>
                       </Link>
                     </li>
                   ))}
@@ -154,7 +154,7 @@ export function SearchOverlay({ open, onClose, categories }: { open: boolean; on
                     {catHits.length === 0 && <li className="text-sm text-ink-500">—</li>}
                     {catHits.map((c) => (
                       <li key={c.slug}>
-                        <Link href={href(`/categorie/${c.slug}`)} onClick={onClose} className="inline-flex items-center gap-2 text-[1.05rem] font-medium text-navy hover:underline">
+                        <Link href={href(`/categorie/${c.slug}`)} onClick={onClose} className="inline-flex items-center gap-2 text-[1.05rem] font-medium text-ink hover:underline">
                           <ArrowUpLeft className="h-4 w-4 rotate-90 rtl:rotate-0" strokeWidth={1.6} />
                           {t(c.name)}
                         </Link>
@@ -168,27 +168,27 @@ export function SearchOverlay({ open, onClose, categories }: { open: boolean; on
                     <div className="mt-4 space-y-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-16" />)}</div>
                   ) : results.length === 0 ? (
                     <div className="mt-4 max-w-lg">
-                      <p className="text-[1.05rem] font-medium text-navy">{dict.search.empty.replace("{q}", q)}</p>
+                      <p className="text-[1.05rem] font-medium text-ink">{dict.search.empty.replace("{q}", q)}</p>
                       <p className="mt-2 text-sm text-ink-600">{dict.search.emptyHint}</p>
                     </div>
                   ) : (
                     <ul id="search-results" role="listbox" className="mt-3 divide-y divide-line">
                       {results.map((r, i) => (
                         <li key={r.id} id={`sr-${i}`} role="option" aria-selected={i === active}>
-                          <Link href={href(`/produit/${r.slug}`)} onClick={onClose} className={`flex items-center gap-4 py-3 transition ${i === active ? "bg-cobalt/[0.04]" : ""}`}>
+                          <Link href={href(`/produit/${r.slug}`)} onClick={onClose} className={`flex items-center gap-4 py-3 transition ${i === active ? "bg-fes/[0.04]" : ""}`}>
                             <span className="relative h-16 w-16 shrink-0 overflow-hidden bg-white">{r.image && <Image src={r.image} alt="" fill sizes="64px" className="object-contain p-1" />}</span>
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate text-[0.98rem] font-medium text-navy">{t(r.name)}</span>
+                              <span className="block truncate text-[0.98rem] font-medium text-ink">{t(r.name)}</span>
                               <span className="block text-xs text-ink-500" dir="ltr">{r.sku}</span>
                             </span>
-                            <span className="shrink-0 text-[0.95rem] font-semibold tabular-nums text-navy">{formatMAD(r.price, locale)}</span>
+                            <span className="shrink-0 text-[0.95rem] font-semibold tabular-nums text-ink">{formatMAD(r.price, locale)}</span>
                           </Link>
                         </li>
                       ))}
                     </ul>
                   )}
                   {results.length > 0 && (
-                    <button type="button" onClick={() => submit()} className="mt-6 text-[0.88rem] font-semibold text-cobalt hover:underline">
+                    <button type="button" onClick={() => submit()} className="mt-6 text-[0.88rem] font-semibold text-fes hover:underline">
                       {dict.search.seeAll}
                     </button>
                   )}

@@ -52,26 +52,26 @@ export function Drawer({ open, onClose, title, side = "end", children, className
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-[80]" dir={rtl ? "rtl" : "ltr"}>
-          <motion.div className="absolute inset-0 bg-navy/45" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div className="absolute inset-0 bg-ink/45" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div
             ref={panel}
             role="dialog"
             aria-modal="true"
             aria-label={typeof title === "string" ? title : undefined}
-            className={cn("absolute inset-y-0 flex w-full max-w-[440px] flex-col bg-porcelain shadow-[var(--shadow-lift)]", fromRight ? "right-0" : "left-0", className)}
+            className={cn("absolute inset-y-0 flex w-full max-w-[440px] flex-col bg-chaux shadow-[var(--shadow-lift)]", fromRight ? "right-0" : "left-0", className)}
             initial={{ x: fromRight ? "100%" : "-100%" }}
             animate={{ x: 0 }}
             exit={{ x: fromRight ? "100%" : "-100%" }}
             transition={{ type: "tween", ease: [0.16, 1, 0.3, 1], duration: 0.55 }}
           >
             <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line px-6">
-              <h2 className="text-[1.1rem] font-semibold text-navy">{title}</h2>
-              <button type="button" onClick={onClose} className="-me-2 grid h-10 w-10 place-items-center rounded-[4px] text-navy hover:bg-cobalt-100" aria-label="Fermer / إغلاق">
+              <h2 className="text-[1.1rem] font-semibold text-ink">{title}</h2>
+              <button type="button" onClick={onClose} className="-me-2 grid h-10 w-10 place-items-center rounded-[4px] text-ink hover:bg-menthe" aria-label="Fermer / إغلاق">
                 <X className="h-5 w-5" strokeWidth={1.5} />
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
-            {footer && <div className="shrink-0 border-t border-line bg-porcelain px-6 py-5">{footer}</div>}
+            {footer && <div className="shrink-0 border-t border-line bg-chaux px-6 py-5">{footer}</div>}
           </motion.div>
         </div>
       )}
@@ -89,19 +89,19 @@ export function Modal({ open, onClose, label, children, className }: { open: boo
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-[85] grid place-items-center p-3 sm:p-8" dir={document.documentElement.dir}>
-          <motion.div className="absolute inset-0 bg-navy/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div className="absolute inset-0 bg-ink/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div
             ref={panel}
             role="dialog"
             aria-modal="true"
             aria-label={label}
-            className={cn("relative rounded-[6px] max-h-[92dvh] w-full max-w-5xl overflow-y-auto bg-porcelain shadow-[var(--shadow-lift)]", className)}
+            className={cn("relative rounded-[6px] max-h-[92dvh] w-full max-w-5xl overflow-y-auto bg-chaux shadow-[var(--shadow-lift)]", className)}
             initial={{ opacity: 0, y: 24, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.99 }}
             transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.5 }}
           >
-            <button type="button" onClick={onClose} className="absolute end-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-[4px] bg-porcelain text-navy hover:bg-white" aria-label="Fermer / إغلاق">
+            <button type="button" onClick={onClose} className="absolute end-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-[4px] bg-chaux text-ink hover:bg-white" aria-label="Fermer / إغلاق">
               <X className="h-5 w-5" strokeWidth={1.5} />
             </button>
             {children}

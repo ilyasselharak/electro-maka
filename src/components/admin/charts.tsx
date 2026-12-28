@@ -18,7 +18,7 @@ export function RevenueChart({ series }: { series: { date: string; revenue: numb
         {h ? (
           <p>
             <span className="text-ink-500">{new Date(h.date).toLocaleDateString("fr-MA", { day: "numeric", month: "short" })} · </span>
-            <strong className="text-navy">{mad(h.revenue)}</strong> <span className="text-ink-500">· {h.orders} commande(s)</span>
+            <strong className="text-ink">{mad(h.revenue)}</strong> <span className="text-ink-500">· {h.orders} commande(s)</span>
           </p>
         ) : (
           <p className="text-ink-500">Survolez une barre pour le détail.</p>
@@ -30,7 +30,7 @@ export function RevenueChart({ series }: { series: { date: string; revenue: numb
           return (
             <g key={t}>
               <line x1={60} x2={W + 60} y1={y} y2={y} stroke="rgb(20 45 38 / 0.1)" />
-              <text x={52} y={y + 4} textAnchor="end" fontSize="10" fill="#5a6685">{t >= 1000 ? `${Math.round(t / 1000)}k` : t}</text>
+              <text x={52} y={y + 4} textAnchor="end" fontSize="10" fill="#4f5d58">{t >= 1000 ? `${Math.round(t / 1000)}k` : t}</text>
             </g>
           );
         })}
@@ -39,13 +39,13 @@ export function RevenueChart({ series }: { series: { date: string; revenue: numb
           return (
             <g key={s.date} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
               <rect x={60 + i * bw} y={0} width={bw} height={H} fill="transparent" />
-              <rect x={60 + i * bw + bw * 0.18} y={H - bh} width={bw * 0.64} height={Math.max(bh, s.revenue ? 2 : 0)} rx={1.5} fill={hover === i ? "#ffc52e" : "#1b3fae"} />
+              <rect x={60 + i * bw + bw * 0.18} y={H - bh} width={bw * 0.64} height={Math.max(bh, s.revenue ? 2 : 0)} rx={1.5} fill={hover === i ? "#f2b33d" : "#0e5a47"} />
             </g>
           );
         })}
         {series.map((s, i) =>
           i % Math.ceil(series.length / 6) === 0 ? (
-            <text key={s.date} x={60 + i * bw + bw / 2} y={H + 16} textAnchor="middle" fontSize="10" fill="#5a6685">
+            <text key={s.date} x={60 + i * bw + bw / 2} y={H + 16} textAnchor="middle" fontSize="10" fill="#4f5d58">
               {new Date(s.date).toLocaleDateString("fr-MA", { day: "numeric", month: "short" })}
             </text>
           ) : null,

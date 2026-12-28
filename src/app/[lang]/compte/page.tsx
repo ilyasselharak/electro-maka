@@ -13,7 +13,7 @@ export default async function AccountPage() {
   const dict = getDictionary(await getLocale());
   return (
     <div className="container-x max-w-3xl pb-24 pt-[calc(var(--header-h)+2.25rem)]">
-      <h1 className="mb-10 text-headline font-semibold text-navy">{dict.account.title}</h1>
+      <h1 className="mb-10 text-headline font-semibold text-ink">{dict.account.title}</h1>
       <Suspense>
         <AccountPanel />
       </Suspense>

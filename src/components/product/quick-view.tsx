@@ -27,14 +27,14 @@ export function QuickView({ open, onClose, product, ctx }: { open: boolean; onCl
           {product.images.length > 1 && (
             <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
               {product.images.map((im, k) => (
-                <button key={im.src} type="button" onClick={() => setI(k)} aria-label={t(im.alt)} className={cn("h-1.5 w-8 rounded-full transition", k === i ? "bg-cobalt" : "bg-cobalt/20")} />
+                <button key={im.src} type="button" onClick={() => setI(k)} aria-label={t(im.alt)} className={cn("h-1.5 w-8 rounded-full transition", k === i ? "bg-fes" : "bg-fes/20")} />
               ))}
             </div>
           )}
         </div>
         <div className="flex flex-col p-7 sm:p-10">
           <p className="label"><bdi>{ctx.brandName}</bdi></p>
-          <h2 className="mt-1 text-title font-semibold text-navy">{t(product.name)}</h2>
+          <h2 className="mt-1 text-title font-semibold text-ink">{t(product.name)}</h2>
           <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-600">{t(product.short)}</p>
           <div className="mt-6 flex items-center justify-between border-y border-line py-5">
             <Price price={product.price} compareAt={product.compareAtPrice} locale={locale} size="lg" previousLabel={dict.product.previousPrice} />
@@ -44,7 +44,7 @@ export function QuickView({ open, onClose, product, ctx }: { open: boolean; onCl
             <AddToCartButton product={product} className="w-full" listName={ctx.listName} />
             <WhatsAppOrder product={product} number={ctx.whatsapp} className="w-full" />
           </div>
-          <Link href={href(`/produit/${product.slug}`)} className="mt-auto pt-8 text-[0.85rem] font-semibold text-navy underline-offset-4 hover:underline">
+          <Link href={href(`/produit/${product.slug}`)} className="mt-auto pt-8 text-[0.85rem] font-semibold text-ink underline-offset-4 hover:underline">
             {dict.product.viewProduct}
           </Link>
         </div>

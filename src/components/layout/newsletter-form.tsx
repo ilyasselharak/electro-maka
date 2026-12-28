@@ -31,7 +31,7 @@ function Form({ compact, submit }: { compact?: boolean; submit: (email: string) 
           <Check className="h-4 w-4 text-success" /> {dict.home.newsletterOk}
         </p>
       ) : (
-        <div className={cn("flex border-b", compact ? "border-porcelain/30" : "border-cobalt/40")}>
+        <div className={cn("flex border-b", compact ? "border-chaux/30" : "border-fes/40")}>
           <label htmlFor={compact ? "nl-compact" : "nl-main"} className="sr-only">
             {dict.home.newsletterPlaceholder}
           </label>
@@ -43,7 +43,7 @@ function Form({ compact, submit }: { compact?: boolean; submit: (email: string) 
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={dict.home.newsletterPlaceholder}
-            className={cn("h-12 min-w-0 flex-1 bg-transparent text-[0.95rem] focus:outline-none", compact ? "placeholder:text-porcelain/40" : "placeholder:text-ink-500/60")}
+            className={cn("h-12 min-w-0 flex-1 bg-transparent text-[0.95rem] focus:outline-none", compact ? "placeholder:text-chaux/40" : "placeholder:text-ink-500/60")}
             aria-invalid={state === "error"}
           />
           <button type="submit" disabled={state === "busy"} className="inline-flex items-center gap-2 px-1 text-sm font-semibold" aria-label={dict.home.newsletterCta}>

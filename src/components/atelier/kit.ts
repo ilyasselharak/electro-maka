@@ -6,20 +6,20 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 export type V3 = [number, number, number];
 
 const PALETTE = {
-  enamel: { color: "#f3f6fc", roughness: 0.32, metalness: 0 },
-  plastic: { color: "#dfe6f2", roughness: 0.6, metalness: 0 },
-  grey: { color: "#b4bfd2", roughness: 0.65, metalness: 0 },
-  steel: { color: "#c9d3e3", roughness: 0.3, metalness: 0.75 },
-  dark: { color: "#1a2548", roughness: 0.5, metalness: 0.1 },
-  rubber: { color: "#2a3457", roughness: 0.85, metalness: 0 },
+  enamel: { color: "#f4f7f5", roughness: 0.32, metalness: 0 },
+  plastic: { color: "#e2e9e5", roughness: 0.6, metalness: 0 },
+  grey: { color: "#b8c4be", roughness: 0.65, metalness: 0 },
+  steel: { color: "#cad4cf", roughness: 0.3, metalness: 0.75 },
+  dark: { color: "#1c2a26", roughness: 0.5, metalness: 0.1 },
+  rubber: { color: "#2b3833", roughness: 0.85, metalness: 0 },
   copper: { color: "#d98b5f", roughness: 0.35, metalness: 0.7 },
-  concrete: { color: "#a3abb9", roughness: 1, metalness: 0 },
+  concrete: { color: "#a6aeaa", roughness: 1, metalness: 0 },
   foam: { color: "#f2e7c4", roughness: 1, metalness: 0 },
-  glass: { color: "#bcd3ff", roughness: 0.08, metalness: 0, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false },
+  glass: { color: "#c4e4d6", roughness: 0.08, metalness: 0, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false },
 } satisfies Record<string, THREE.MeshStandardMaterialParameters>;
 export type Mat = keyof typeof PALETTE;
 
-const EDGE = "#0b1636";
+const EDGE = "#16211e";
 
 /** One movable piece of the drawing: it owns its materials, so it can be highlighted on its own. */
 export class Piece {

@@ -26,7 +26,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       <div className="fixed bottom-5 right-5 z-[100] flex w-80 flex-col gap-2" aria-live="polite">
         <AnimatePresence>
           {toasts.map((t) => (
-            <motion.div key={t.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={cn("px-4 py-3 text-sm shadow-[var(--shadow-lift)]", t.tone === "ok" ? "bg-cobalt text-porcelain" : "bg-danger text-white")} role={t.tone === "error" ? "alert" : "status"}>
+            <motion.div key={t.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={cn("px-4 py-3 text-sm shadow-[var(--shadow-lift)]", t.tone === "ok" ? "bg-fes text-chaux" : "bg-danger text-white")} role={t.tone === "error" ? "alert" : "status"}>
               {t.text}
             </motion.div>
           ))}
@@ -66,7 +66,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   return (
     <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-[1.9rem] font-medium tracking-tight text-navy">{title}</h1>
+        <h1 className="text-[1.9rem] font-medium tracking-tight text-ink">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-ink-500">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -76,10 +76,10 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 
 export function Card({ title, children, className, actions }: { title?: string; children: React.ReactNode; className?: string; actions?: React.ReactNode }) {
   return (
-    <section className={cn("border border-line bg-porcelain p-6", className)}>
+    <section className={cn("border border-line bg-chaux p-6", className)}>
       {(title || actions) && (
         <div className="mb-5 flex items-center justify-between gap-3">
-          {title && <h2 className="text-[0.95rem] font-semibold text-navy">{title}</h2>}
+          {title && <h2 className="text-[0.95rem] font-semibold text-ink">{title}</h2>}
           {actions}
         </div>
       )}
@@ -94,9 +94,9 @@ export function Btn({ tone = "primary", className, ...props }: React.ComponentPr
       type="button"
       className={cn(
         "inline-flex h-10 items-center justify-center gap-2 px-4 text-[0.82rem] font-semibold transition disabled:opacity-40",
-        tone === "primary" && "bg-cobalt text-porcelain hover:bg-cobalt-700",
-        tone === "outline" && "border border-line-strong text-navy hover:border-cobalt",
-        tone === "ghost" && "text-navy hover:bg-cobalt/5",
+        tone === "primary" && "bg-fes text-chaux hover:bg-fes-700",
+        tone === "outline" && "border border-line-strong text-ink hover:border-fes",
+        tone === "ghost" && "text-ink hover:bg-fes/5",
         tone === "danger" && "border border-danger/40 text-danger hover:bg-danger hover:text-white",
         className,
       )}
@@ -107,7 +107,7 @@ export function Btn({ tone = "primary", className, ...props }: React.ComponentPr
 
 export function Label({ children, hint }: { children: React.ReactNode; hint?: string }) {
   return (
-    <span className="mb-1.5 flex items-baseline justify-between gap-2 text-[0.75rem] font-semibold text-navy">
+    <span className="mb-1.5 flex items-baseline justify-between gap-2 text-[0.75rem] font-semibold text-ink">
       {children}
       {hint && <span className="font-normal text-ink-500">{hint}</span>}
     </span>
@@ -146,7 +146,7 @@ export function SelectInput({ label, className, children, ...props }: React.Comp
 export function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-ink-600">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-cobalt" />
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-fes" />
       {label}
     </label>
   );
@@ -169,7 +169,7 @@ export function L10nField({ label, value, onChange, multiline, rows = 3, max }: 
             value={value[l]}
             maxLength={max}
             onChange={(e: React.ChangeEvent<HTMLInputElement & HTMLTextAreaElement>) => onChange({ ...value, [l]: e.target.value })}
-            className={cn(inputClass, multiline ? "py-2.5 text-sm" : "h-10 text-sm", l === "ar" && "font-[family-name:var(--font-cairo)]", max && value[l].length > max * 0.95 && "border-cobalt")}
+            className={cn(inputClass, multiline ? "py-2.5 text-sm" : "h-10 text-sm", l === "ar" && "font-[family-name:var(--font-cairo)]", max && value[l].length > max * 0.95 && "border-fes")}
           />
         </label>
       ))}
@@ -191,14 +191,14 @@ export const STATUS_LABEL: Record<string, string> = {
 
 export function StatusBadge({ status }: { status: string }) {
   const tone: Record<string, string> = {
-    pending: "bg-enamel/25 text-cobalt",
-    confirmed: "bg-cobalt/10 text-navy",
-    shipped: "bg-sky-100 text-sky-800",
+    pending: "bg-safran/25 text-fes",
+    confirmed: "bg-fes/10 text-ink",
+    shipped: "bg-menthe text-fes-700",
     delivered: "bg-success/15 text-success",
     cancelled: "bg-danger/10 text-danger",
     returned: "bg-ink/10 text-ink-600",
     active: "bg-success/15 text-success",
-    draft: "bg-enamel/25 text-cobalt",
+    draft: "bg-safran/25 text-fes",
     archived: "bg-ink/10 text-ink-600",
   };
   return <span className={cn("inline-flex h-6 items-center px-2 text-[0.7rem] font-bold", tone[status] ?? "bg-ink/10")}>{STATUS_LABEL[status] ?? status}</span>;

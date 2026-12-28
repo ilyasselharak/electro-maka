@@ -28,14 +28,14 @@ function LanguageSwitch({ className }: { className?: string }) {
       hrefLang={locale === "ar" ? "fr-MA" : "ar-MA"}
       lang={locale === "ar" ? "fr" : "ar"}
       aria-label={dict.nav.switchLabel}
-      className={cn("text-[0.92rem] font-medium hover:text-cobalt", className)}
+      className={cn("text-[0.92rem] font-medium hover:text-fes", className)}
     >
       {dict.nav.switchTo}
     </a>
   );
 }
 
-const NAV = "inline-flex h-11 items-center text-[0.95rem] font-medium hover:text-cobalt";
+const NAV = "inline-flex h-11 items-center text-[0.95rem] font-medium hover:text-fes";
 
 export function Header({ categories, brands, hasOffers }: { categories: NavCategory[]; brands: Pick<Brand, "slug" | "name">[]; hasOffers: boolean }) {
   const { dict, href, t, locale } = useI18n();
@@ -66,10 +66,10 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const iconBtn = "relative grid h-11 w-11 place-items-center rounded-[4px] text-navy transition-colors hover:bg-cobalt-100";
+  const iconBtn = "relative grid h-11 w-11 place-items-center rounded-[4px] text-ink transition-colors hover:bg-menthe";
   const count = (n: number) =>
     hydrated && n > 0 ? (
-      <span className="absolute end-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-enamel px-1 text-[0.7rem] font-bold text-navy tabular-nums">{n}</span>
+      <span className="absolute end-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-safran px-1 text-[0.7rem] font-bold text-ink tabular-nums">{n}</span>
     ) : null;
 
   const links = [
@@ -81,7 +81,7 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 bg-porcelain text-navy">
+      <header className="fixed inset-x-0 top-0 z-50 bg-chaux text-ink">
         <div className="container-x flex h-[var(--header-h)] items-center gap-2 lg:gap-7">
           <button type="button" className={cn(iconBtn, "-ms-2.5 lg:hidden")} onClick={() => setMobile(true)} aria-label={dict.nav.menu} aria-expanded={mobile}>
             <Menu className="h-6 w-6" strokeWidth={1.8} />
@@ -91,7 +91,7 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
           </Link>
 
           <nav aria-label={dict.nav.menu} className="hidden items-center gap-6 lg:flex">
-            <button type="button" className={cn(NAV, "gap-1.5", mega && "text-cobalt")} aria-expanded={mega} aria-controls="mega-menu" onClick={() => setMega((v) => !v)}>
+            <button type="button" className={cn(NAV, "gap-1.5", mega && "text-fes")} aria-expanded={mega} aria-controls="mega-menu" onClick={() => setMega((v) => !v)}>
               {dict.nav.categories}
               <ChevronDown className={cn("h-4 w-4 transition-transform", mega && "rotate-180")} strokeWidth={2} />
             </button>
@@ -102,8 +102,8 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
             ))}
           </nav>
 
-          <button type="button" onClick={() => setSearch(true)} className="ms-auto hidden h-11 min-w-0 max-w-sm flex-1 items-center gap-3 rounded-[4px] border border-line-strong bg-white px-4 text-start text-[0.92rem] text-ink-500 transition-colors hover:border-cobalt md:flex">
-            <Search className="h-[18px] w-[18px] shrink-0 text-navy" strokeWidth={1.8} />
+          <button type="button" onClick={() => setSearch(true)} className="ms-auto hidden h-11 min-w-0 max-w-sm flex-1 items-center gap-3 rounded-[4px] border border-line-strong bg-white px-4 text-start text-[0.92rem] text-ink-500 transition-colors hover:border-fes md:flex">
+            <Search className="h-[18px] w-[18px] shrink-0 text-ink" strokeWidth={1.8} />
             <span className="truncate">{dict.search.placeholder}</span>
           </button>
 
@@ -134,7 +134,7 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
               <ul className="grid grid-cols-3 content-start xl:grid-cols-4">
                 {categories.map((c) => (
                   <li key={c.slug}>
-                    <Link href={href(`/categorie/${c.slug}`)} className="flex items-center gap-3 rounded-[4px] p-2 text-[0.95rem] font-medium hover:bg-cobalt-100">
+                    <Link href={href(`/categorie/${c.slug}`)} className="flex items-center gap-3 rounded-[4px] p-2 text-[0.95rem] font-medium hover:bg-menthe">
                       <Image src={c.image} alt="" width={44} height={44} className="h-11 w-11 shrink-0 object-contain mix-blend-multiply" />
                       {t(c.name)}
                     </Link>
@@ -146,13 +146,13 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
                 <ul className="mt-3 grid grid-cols-2 gap-x-4">
                   {brands.map((b) => (
                     <li key={b.slug}>
-                      <Link href={href(`/marques/${b.slug}`)} className="block py-1.5 text-[0.95rem] hover:text-cobalt">
+                      <Link href={href(`/marques/${b.slug}`)} className="block py-1.5 text-[0.95rem] hover:text-fes">
                         <bdi>{b.name}</bdi>
                       </Link>
                     </li>
                   ))}
                 </ul>
-                <Link href={href("/boutique")} className="mt-6 inline-flex font-semibold text-cobalt hover:underline">
+                <Link href={href("/boutique")} className="mt-6 inline-flex font-semibold text-fes hover:underline">
                   {dict.nav.allProducts}
                 </Link>
               </div>
@@ -160,11 +160,11 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
           </div>
         )}
       </header>
-      {mega && <button type="button" tabIndex={-1} aria-hidden className="fixed inset-0 z-40 cursor-default bg-navy/25" onClick={() => setMega(false)} />}
+      {mega && <button type="button" tabIndex={-1} aria-hidden className="fixed inset-0 z-40 cursor-default bg-ink/25" onClick={() => setMega(false)} />}
 
       <Drawer open={mobile} onClose={() => setMobile(false)} title={<Logo locale={locale} className="text-[15px]" />} side="start">
         <nav aria-label={dict.nav.menu} className="px-5 py-4">
-          <ul className="space-y-0.5 text-[1.15rem] font-semibold text-navy">
+          <ul className="space-y-0.5 text-[1.15rem] font-semibold text-ink">
             {[{ to: "/boutique", label: dict.nav.allProducts }, ...links].map((l) => (
               <li key={l.to}>
                 <Link href={href(l.to)} className="flex min-h-11 items-center">{l.label}</Link>
@@ -175,7 +175,7 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
           <ul className="mt-2">
             {categories.map((c) => (
               <li key={c.slug}>
-                <Link href={href(`/categorie/${c.slug}`)} className="flex min-h-12 items-center gap-3.5 text-[1rem] text-navy">
+                <Link href={href(`/categorie/${c.slug}`)} className="flex min-h-12 items-center gap-3.5 text-[1rem] text-ink">
                   <span className="grid h-10 w-10 shrink-0 place-items-center bg-white">
                     <Image src={c.image} alt="" width={40} height={40} className="h-9 w-9 object-contain" />
                   </span>
@@ -184,7 +184,7 @@ export function Header({ categories, brands, hasOffers }: { categories: NavCateg
               </li>
             ))}
           </ul>
-          <div className="mt-5 flex items-center justify-between border-t border-line pt-5 text-navy">
+          <div className="mt-5 flex items-center justify-between border-t border-line pt-5 text-ink">
             <Suspense>
               <LanguageSwitch className="!text-[1rem]" />
             </Suspense>

@@ -38,7 +38,7 @@ export function ProductCard({ product, ctx, layout = "grid", priority = false }:
         </div>
         <WishlistButton slug={product.slug} size="sm" className="absolute -end-1.5 -top-1.5 sm:-end-2 sm:-top-2" />
         {!list && (
-          <button type="button" onClick={() => setQuick(true)} className="absolute bottom-0 start-0 hidden h-9 items-center gap-2 rounded-[4px] border border-line-strong bg-white px-3 text-[0.82rem] font-medium text-navy opacity-0 transition-opacity hover:border-cobalt hover:text-cobalt focus-visible:opacity-100 group-hover/card:opacity-100 md:inline-flex">
+          <button type="button" onClick={() => setQuick(true)} className="absolute bottom-0 start-0 hidden h-9 items-center gap-2 rounded-[4px] border border-line-strong bg-white px-3 text-[0.82rem] font-medium text-ink opacity-0 transition-opacity hover:border-fes hover:text-fes focus-visible:opacity-100 group-hover/card:opacity-100 md:inline-flex">
             <Eye className="h-4 w-4" strokeWidth={1.6} />
             {dict.product.quickView}
           </button>
@@ -50,7 +50,7 @@ export function ProductCard({ product, ctx, layout = "grid", priority = false }:
           <bdi>{ctx.brandName}</bdi>
         </p>
         <h3 className={cn("mt-0.5 font-semibold leading-snug text-ink", list ? "text-[1.15rem]" : "text-[0.95rem] sm:text-[1rem]")}>
-          <Link href={url} onClick={onSelect} className="hover:text-cobalt">
+          <Link href={url} onClick={onSelect} className="hover:text-fes">
             {t(product.name)}
           </Link>
         </h3>

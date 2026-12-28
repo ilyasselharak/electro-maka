@@ -17,13 +17,13 @@ export default function Users() {
       <PageHeader title="Utilisateurs & rôles" subtitle="Changer un rôle déconnecte l'utilisateur pour appliquer immédiatement ses nouveaux droits." actions={<input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom ou e-mail" aria-label="Rechercher" className="h-10 w-64 border border-line-strong bg-white/60 px-3 text-sm" />} />
       <Card className="mb-6"><ul className="grid gap-2 text-sm sm:grid-cols-2">{Object.entries(ROLES).map(([k, v]) => <li key={k}><strong className="font-mono">{k}</strong> · {v}</li>)}</ul></Card>
       {!users ? <TableSkeleton /> : (
-        <div className="overflow-x-auto border border-line bg-porcelain">
+        <div className="overflow-x-auto border border-line bg-chaux">
           <table className="w-full text-sm">
-            <thead className="bg-porcelain-200 text-left text-xs text-ink-500"><tr><th className="px-4 py-3">Utilisateur</th><th className="px-4 py-3">Créé</th><th className="px-4 py-3">Rôle</th></tr></thead>
+            <thead className="bg-chaux-200 text-left text-xs text-ink-500"><tr><th className="px-4 py-3">Utilisateur</th><th className="px-4 py-3">Créé</th><th className="px-4 py-3">Rôle</th></tr></thead>
             <tbody>
               {(users as { id: string; name: string; email: string; role: string; createdAt: number }[]).map((u) => (
                 <tr key={u.id} className="border-t border-line">
-                  <td className="px-4 py-3"><span className="font-medium text-navy">{u.name}</span><span className="block text-xs text-ink-500">{u.email}</span></td>
+                  <td className="px-4 py-3"><span className="font-medium text-ink">{u.name}</span><span className="block text-xs text-ink-500">{u.email}</span></td>
                   <td className="px-4 py-3 text-ink-600">{date(u.createdAt)}</td>
                   <td className="px-4 py-3">
                     <select aria-label={`Rôle de ${u.name}`} disabled={busy} value={u.role} onChange={(e) => run(() => setRole({ userId: u.id, role: e.target.value as keyof typeof ROLES }), "Rôle mis à jour", { refresh: false })} className="h-9 border border-line-strong bg-white/60 px-2">

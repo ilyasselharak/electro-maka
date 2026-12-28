@@ -26,7 +26,7 @@ export default async function BrandsPage() {
         {rankBrands(boot.brands, products).map((b) => (
           <li key={b.slug} className="border-b border-line">
             <Link href={localePath(locale, `/marques/${b.slug}`)} className="group grid h-full grid-cols-[1fr_auto] items-baseline gap-x-5 py-5">
-              <h2 className="font-wide text-[1.45rem] font-semibold text-navy group-hover:text-cobalt"><bdi>{b.name}</bdi></h2>
+              <h2 className="font-wide text-[1.45rem] font-semibold text-ink group-hover:text-fes"><bdi>{b.name}</bdi></h2>
               <p className="text-[0.9rem] text-ink-600">{countLabel(products.filter((p) => p.brand === b.slug).length, dict)}</p>
               <p className="col-span-2 mt-1 text-[0.95rem] leading-relaxed text-ink-600">{brandDescription(b, products, boot.categories, locale)}</p>
             </Link>

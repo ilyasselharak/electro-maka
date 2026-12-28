@@ -101,17 +101,17 @@ export function Hero() {
   const words = (
     <>
       <h1 className="text-display font-semibold">{dict.hero.title}</h1>
-      <p className="mt-4 max-w-[42ch] text-[1.02rem] leading-relaxed text-porcelain/90 short:text-[0.95rem] short:leading-normal sm:text-[1.15rem]">{dict.hero.subtitle}</p>
+      <p className="mt-4 max-w-[42ch] text-[1.02rem] leading-relaxed text-chaux/90 short:text-[0.95rem] short:leading-normal sm:text-[1.15rem]">{dict.hero.subtitle}</p>
       <div className="mt-6 flex flex-wrap gap-2 short:mt-4 sm:gap-3">
         <Link href={href("/boutique")} className={buttonClass("light", "lg", cta)}>
           {dict.hero.primary}
         </Link>
         {live ? (
-          <button type="button" onClick={() => jump(partProgress(0, N))} className={buttonClass("onCobalt", "lg", cta)}>
+          <button type="button" onClick={() => jump(partProgress(0, N))} className={buttonClass("onFes", "lg", cta)}>
             {dict.hero.secondary}
           </button>
         ) : (
-          <a href="#dedans" className={buttonClass("onCobalt", "lg", cta)}>
+          <a href="#dedans" className={buttonClass("onFes", "lg", cta)}>
             {dict.hero.secondary}
           </a>
         )}
@@ -123,7 +123,7 @@ export function Hero() {
     <>
       <section ref={track} className={cn("relative", live && "h-[560svh]")}>
         <div className="sticky top-[var(--header-h)] h-[calc(100svh-var(--header-h))] min-h-[560px] px-2 pb-2 sm:px-3 sm:pb-3">
-          <div className="plaque plaque-screws on-cobalt h-full overflow-hidden rounded-[8px] [--plaque-inset:8px] sm:[--plaque-inset:12px]">
+          <div className="panel-3d on-fes h-full overflow-hidden rounded-[8px] [--panel-inset:8px] sm:[--panel-inset:12px]">
             {/* Drawing: lower half on phones (moves up once the words leave), end side on desktop. */}
             <div
               ref={stage}
@@ -147,10 +147,10 @@ export function Hero() {
                     <canvas ref={canvas} className={cn("h-full w-full", !ready && "invisible")} />
                   </div>
                   <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible max-lg:hidden" aria-hidden>
-                    <polyline ref={line} fill="none" stroke="var(--color-enamel)" strokeWidth="2" className="transition-opacity duration-200" style={{ opacity: 0 }} />
+                    <polyline ref={line} fill="none" stroke="var(--color-safran)" strokeWidth="2" className="transition-opacity duration-200" style={{ opacity: 0 }} />
                     <g ref={ring} style={{ opacity: 0 }} className="transition-opacity duration-200">
-                      <circle r="9" fill="none" stroke="var(--color-navy)" strokeWidth="5" />
-                      <circle r="9" fill="none" stroke="var(--color-enamel)" strokeWidth="2.5" />
+                      <circle r="9" fill="none" stroke="var(--color-ink)" strokeWidth="5" />
+                      <circle r="9" fill="none" stroke="var(--color-safran)" strokeWidth="2.5" />
                     </g>
                   </svg>
                   <div className={cn("pointer-events-none absolute inset-0 transition-opacity duration-300", phase === "open" && ready ? "opacity-100" : "opacity-0")} aria-hidden dir="ltr">
@@ -161,7 +161,7 @@ export function Hero() {
                           if (el) tags.current.set(p.id, el);
                           else tags.current.delete(p.id);
                         }}
-                        className="absolute left-0 top-0 whitespace-nowrap rounded-[3px] bg-navy px-1.5 py-0.5 text-[0.66rem] sm:px-2.5 sm:py-1 font-medium text-porcelain sm:text-[0.85rem]"
+                        className="absolute left-0 top-0 whitespace-nowrap rounded-[3px] bg-ink px-1.5 py-0.5 text-[0.66rem] sm:px-2.5 sm:py-1 font-medium text-chaux sm:text-[0.85rem]"
                       >
                         {t(p.name)}
                       </span>
@@ -191,7 +191,7 @@ export function Hero() {
                   <p ref={title} className="w-fit text-headline font-semibold">
                     {current ? t(current.name) : phase === "open" ? t(machine.title) : dict.hero.closing}
                   </p>
-                  <p className="mt-3 max-w-[34ch] text-[1.02rem] leading-relaxed text-porcelain/90 lg:text-[1.15rem]">{current ? t(current.text) : phase === "open" ? t(machine.intro) : dict.hero.subtitle}</p>
+                  <p className="mt-3 max-w-[34ch] text-[1.02rem] leading-relaxed text-chaux/90 lg:text-[1.15rem]">{current ? t(current.text) : phase === "open" ? t(machine.intro) : dict.hero.subtitle}</p>
                 </div>
                 <nav aria-label={dict.inside.list} className="mt-4 short:hidden">
                   <ul className="-ms-2.5 flex flex-wrap gap-x-1 gap-y-1 lg:flex-col lg:items-start">
@@ -202,14 +202,14 @@ export function Hero() {
                           onClick={() => jump(partProgress(i, N))}
                           aria-label={fill(dict.inside.goTo, { part: t(p.name) })}
                           aria-current={part === i ? "step" : undefined}
-                          className={cn("min-h-9 rounded-[3px] px-2.5 text-[0.88rem] font-medium transition-colors", part === i ? "bg-enamel text-navy" : "text-porcelain/75 hover:bg-cobalt-700 hover:text-porcelain")}
+                          className={cn("min-h-9 rounded-[3px] px-2.5 text-[0.88rem] font-medium transition-colors", part === i ? "bg-safran text-ink" : "text-chaux/75 hover:bg-fes-700 hover:text-chaux")}
                         >
                           {t(p.name)}
                         </button>
                       </li>
                     ))}
                     <li>
-                      <button type="button" onClick={() => jump(HOLD)} className={cn("min-h-9 rounded-[3px] px-2.5 text-[0.88rem] font-medium", phase === "open" ? "bg-enamel text-navy" : "text-porcelain/75 hover:bg-cobalt-700")}>
+                      <button type="button" onClick={() => jump(HOLD)} className={cn("min-h-9 rounded-[3px] px-2.5 text-[0.88rem] font-medium", phase === "open" ? "bg-safran text-ink" : "text-chaux/75 hover:bg-fes-700")}>
                         {dict.inside.all}
                       </button>
                     </li>
@@ -217,7 +217,7 @@ export function Hero() {
                 </nav>
               </div>
             )}
-            <p className="absolute bottom-[14px] end-8 max-w-[70%] text-end text-[0.7rem] leading-tight text-porcelain/75 sm:bottom-6 sm:end-12 sm:text-[0.78rem]">{dict.hero.note}</p>
+            <p className="absolute bottom-[14px] end-8 max-w-[70%] text-end text-[0.7rem] leading-tight text-chaux/75 sm:bottom-6 sm:end-12 sm:text-[0.78rem]">{dict.hero.note}</p>
           </div>
         </div>
         {live && (

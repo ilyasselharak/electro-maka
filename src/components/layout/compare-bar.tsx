@@ -17,12 +17,12 @@ export function CompareBar() {
     <AnimatePresence>
       {show && (
         <motion.div initial={{ y: 80 }} animate={{ y: 0 }} exit={{ y: 80 }} transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.5 }} className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
-          <div className="flex items-center gap-4 rounded-[6px] bg-navy py-2 pe-2 ps-5 text-porcelain shadow-[var(--shadow-lift)]">
+          <div className="flex items-center gap-4 rounded-[6px] bg-ink py-2 pe-2 ps-5 text-chaux shadow-[var(--shadow-lift)]">
             <span className="text-sm font-medium">{dict.compare.bar.replace("{n}", String(ids.length))}</span>
-            <button type="button" onClick={clear} className="text-xs text-porcelain/70 underline-offset-2 hover:underline">
+            <button type="button" onClick={clear} className="text-xs text-chaux/70 underline-offset-2 hover:underline">
               {dict.compare.clear}
             </button>
-            <Link href={href("/comparer")} className="rounded-[4px] bg-porcelain px-5 py-2.5 text-sm font-semibold text-navy">
+            <Link href={href("/comparer")} className="rounded-[4px] bg-chaux px-5 py-2.5 text-sm font-semibold text-ink">
               {dict.compare.go}
             </Link>
           </div>

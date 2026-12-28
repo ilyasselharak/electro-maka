@@ -30,7 +30,7 @@ export default function Seo() {
             <Btn disabled={busy} onClick={() => run(() => saveSeo({ ...meta, id: data.meta.find((m) => m.path === meta.path)?._id }))}>Enregistrer</Btn>
           </div>
           <ul className="mt-6 divide-y divide-line text-sm">
-            {data.meta.map((m) => <li key={m._id} className="py-2"><button type="button" className="font-mono text-navy hover:underline" onClick={() => setMeta({ path: m.path, title: m.title ?? { ...E }, description: m.description ?? { ...E }, noindex: m.noindex })}>{m.path}</button> {m.noindex && <span className="text-xs text-danger">noindex</span>}</li>)}
+            {data.meta.map((m) => <li key={m._id} className="py-2"><button type="button" className="font-mono text-ink hover:underline" onClick={() => setMeta({ path: m.path, title: m.title ?? { ...E }, description: m.description ?? { ...E }, noindex: m.noindex })}>{m.path}</button> {m.noindex && <span className="text-xs text-danger">noindex</span>}</li>)}
           </ul>
         </Card>
         <Card title="Redirections">

@@ -70,7 +70,7 @@ async function Category({ params, searchParams }: PageProps<"/[lang]/categorie/[
       {machine && <ExplodedFigure machine={machine} className="mt-20 sm:mt-28" />}
       {advice && (
         <section className="mt-16 grid gap-6 border-t border-line pt-12 md:grid-cols-[1fr_2fr]" aria-labelledby="advice-title">
-          <h2 id="advice-title" className="text-title font-semibold text-navy">{dict.catalog.advice}</h2>
+          <h2 id="advice-title" className="text-title font-semibold text-ink">{dict.catalog.advice}</h2>
           <div className="prose-maka max-w-2xl">
             <RichText text={advice} as="h3" />
           </div>
@@ -80,7 +80,7 @@ async function Category({ params, searchParams }: PageProps<"/[lang]/categorie/[
         <aside className="mt-16 grid gap-6 border-t border-line pt-12 md:grid-cols-[1fr_2fr]">
           <p className="label">{dict.home.guides}</p>
           <div>
-            <Link href={localePath(locale, `/guides/${guide.slug}`)} className="text-title font-semibold text-navy hover:underline">{guide.title[locale]}</Link>
+            <Link href={localePath(locale, `/guides/${guide.slug}`)} className="text-title font-semibold text-ink hover:underline">{guide.title[locale]}</Link>
             <p className="mt-3 max-w-xl text-ink-600">{guide.excerpt[locale]}</p>
           </div>
         </aside>
@@ -91,7 +91,7 @@ async function Category({ params, searchParams }: PageProps<"/[lang]/categorie/[
           <ul className="mt-5 flex flex-wrap gap-2.5">
             {others.map((x) => (
               <li key={x.slug}>
-                <Link href={localePath(locale, `/categorie/${x.slug}`)} className="inline-flex h-11 items-center rounded-[4px] border border-line-strong bg-white px-4 text-[0.95rem] text-navy hover:border-cobalt hover:text-cobalt">{x.name[locale]}</Link>
+                <Link href={localePath(locale, `/categorie/${x.slug}`)} className="inline-flex h-11 items-center rounded-[4px] border border-line-strong bg-white px-4 text-[0.95rem] text-ink hover:border-fes hover:text-fes">{x.name[locale]}</Link>
               </li>
             ))}
           </ul>

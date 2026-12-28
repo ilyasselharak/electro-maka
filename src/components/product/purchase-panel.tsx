@@ -69,7 +69,7 @@ export function PurchasePanel({ product, brandName, categoryName, whatsapp, codE
             <bdi>{brandName}</bdi>
             {categoryName && <>{locale === "ar" ? "، " : ", "}{categoryName}</>}
           </p>
-          <h1 className="font-wide mt-2 text-[clamp(1.4rem,2.5vw,2.3rem)] font-semibold leading-[1.12] text-navy">{t(product.name)}</h1>
+          <h1 className="font-wide mt-2 text-[clamp(1.4rem,2.5vw,2.3rem)] font-semibold leading-[1.12] text-ink">{t(product.name)}</h1>
           <p className="mt-2 text-[0.85rem] text-ink-500">
             {dict.product.sku} <bdi>{variant?.sku ?? product.sku}</bdi>
             {product.modelRef && <> · <bdi>{product.modelRef}</bdi></>}
@@ -82,18 +82,18 @@ export function PurchasePanel({ product, brandName, categoryName, whatsapp, codE
 
       <div className="mt-6">
         <Price price={price} compareAt={compareAt} locale={locale} size="lg" previousLabel={dict.product.previousPrice} />
-        {d && <p className="mt-1 text-[0.82rem] font-semibold text-cobalt">{dict.product.save.replace("{amount}", formatMAD(d.saved, locale))}</p>}
+        {d && <p className="mt-1 text-[0.82rem] font-semibold text-fes">{dict.product.save.replace("{amount}", formatMAD(d.saved, locale))}</p>}
         <StockStatus stock={stock} labels={dict.product} className="mt-3" />
       </div>
 
       {product.variants.length > 1 && (
         <fieldset className="mt-6">
-          <legend className="text-[0.8rem] font-semibold text-navy">
+          <legend className="text-[0.8rem] font-semibold text-ink">
             {dict.product.finish} : <span className="font-normal text-ink-600">{variant ? t(variant.label) : ""}</span>
           </legend>
           <div className="mt-3 flex flex-wrap gap-2.5">
             {product.variants.map((v) => (
-              <label key={v.sku} className={cn("relative grid h-11 w-11 cursor-pointer place-items-center rounded-[4px] border-2 transition", v.sku === sku ? "border-cobalt" : "border-transparent hover:border-line-strong")}>
+              <label key={v.sku} className={cn("relative grid h-11 w-11 cursor-pointer place-items-center rounded-[4px] border-2 transition", v.sku === sku ? "border-fes" : "border-transparent hover:border-line-strong")}>
                 <input type="radio" name="finish" value={v.sku} checked={v.sku === sku} onChange={() => setSku(v.sku)} className="sr-only" />
                 <span className="h-8 w-8 rounded-[3px] border border-black/10" style={{ background: SWATCH[v.finish] }} />
                 <span className="sr-only">
@@ -109,19 +109,19 @@ export function PurchasePanel({ product, brandName, categoryName, whatsapp, codE
       <div ref={cta} className="mt-6 space-y-3">
         <div className="flex gap-3">
           <div className="flex h-14 items-center rounded-[4px] border border-line-strong bg-white" role="group" aria-label={dict.product.quantity}>
-            <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} className="grid h-full w-11 place-items-center text-navy disabled:opacity-30" aria-label="−1">
+            <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} className="grid h-full w-11 place-items-center text-ink disabled:opacity-30" aria-label="−1">
               <Minus className="h-4 w-4" />
             </button>
             <output className="w-8 text-center font-semibold tabular-nums" aria-live="polite">
               {qty}
             </output>
-            <button type="button" onClick={() => setQty((q) => Math.min(10, Math.max(1, Math.min(stock, q + 1))))} disabled={qty >= Math.min(10, stock)} className="grid h-full w-11 place-items-center text-navy disabled:opacity-30" aria-label="+1">
+            <button type="button" onClick={() => setQty((q) => Math.min(10, Math.max(1, Math.min(stock, q + 1))))} disabled={qty >= Math.min(10, stock)} className="grid h-full w-11 place-items-center text-ink disabled:opacity-30" aria-label="+1">
               <Plus className="h-4 w-4" />
             </button>
           </div>
           <AddToCartButton product={product} sku={sku} qty={qty} className="flex-1" />
         </div>
-        <button type="button" onClick={buyNow} disabled={stock <= 0} className="h-14 w-full rounded-[4px] border-2 border-cobalt text-[1rem] font-semibold text-cobalt transition hover:bg-cobalt hover:text-porcelain disabled:opacity-40">
+        <button type="button" onClick={buyNow} disabled={stock <= 0} className="h-14 w-full rounded-[4px] border-2 border-fes text-[1rem] font-semibold text-fes transition hover:bg-fes hover:text-chaux disabled:opacity-40">
           {dict.product.buyNow}
         </button>
         <WhatsAppOrder product={product} sku={sku} qty={qty} number={whatsapp} className="w-full" />
@@ -138,11 +138,11 @@ export function PurchasePanel({ product, brandName, categoryName, whatsapp, codE
 
       {mounted &&
         createPortal(
-          <div className={cn("fixed inset-x-0 bottom-0 z-40 border-t border-line bg-porcelain px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl transition-transform duration-500 ease-[var(--ease-out-expo)] lg:hidden", stuck ? "translate-y-0" : "translate-y-full")} aria-hidden={!stuck} inert={!stuck} dir={locale === "ar" ? "rtl" : "ltr"}>
+          <div className={cn("fixed inset-x-0 bottom-0 z-40 border-t border-line bg-chaux px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl transition-transform duration-500 ease-[var(--ease-out-expo)] lg:hidden", stuck ? "translate-y-0" : "translate-y-full")} aria-hidden={!stuck} inert={!stuck} dir={locale === "ar" ? "rtl" : "ltr"}>
             <div className="flex items-center gap-2.5">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[0.78rem] text-ink-600">{t(product.name)}</p>
-                <p className="font-semibold tabular-nums text-navy">{formatMAD(price * qty, locale)}</p>
+                <p className="font-semibold tabular-nums text-ink">{formatMAD(price * qty, locale)}</p>
               </div>
               <WhatsAppOrder product={product} sku={sku} qty={qty} number={whatsapp} compact className="shrink-0 !border !border-[#1f7a4d]/30" />
               <AddToCartButton product={product} sku={sku} qty={qty} className="h-12 shrink-0 gap-2 px-4 text-[0.8rem]" />

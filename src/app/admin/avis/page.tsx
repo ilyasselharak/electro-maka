@@ -14,12 +14,12 @@ export default function Reviews() {
   return (
     <>
       <PageHeader title="Avis clients" subtitle="Seuls les avis authentiques et approuvés sont publiés (et seuls eux alimentent la note dans les données structurées). Aucun avis n'est jamais créé par l'équipe." />
-      <div className="mb-5 flex gap-2">{(["pending", "approved", "rejected"] as const).map((s) => <button key={s} type="button" onClick={() => setStatus(s)} className={cn("h-9 px-3 text-sm font-semibold", status === s ? "bg-cobalt text-porcelain" : "border border-line-strong")}>{{ pending: "À modérer", approved: "Publiés", rejected: "Refusés" }[s]}</button>)}</div>
+      <div className="mb-5 flex gap-2">{(["pending", "approved", "rejected"] as const).map((s) => <button key={s} type="button" onClick={() => setStatus(s)} className={cn("h-9 px-3 text-sm font-semibold", status === s ? "bg-fes text-chaux" : "border border-line-strong")}>{{ pending: "À modérer", approved: "Publiés", rejected: "Refusés" }[s]}</button>)}</div>
       {!list ? <TableSkeleton /> : list.length === 0 ? <Empty>Aucun avis.</Empty> : (
         <ul className="space-y-3">
           {list.map((r) => (
-            <li key={r._id} className="border border-line bg-porcelain p-5">
-              <p className="text-cobalt">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)} <span className="text-xs text-ink-500">{r.author} · {date(r.createdAt)} {r.orderId ? "· achat vérifié" : ""}</span></p>
+            <li key={r._id} className="border border-line bg-chaux p-5">
+              <p className="text-fes">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)} <span className="text-xs text-ink-500">{r.author} · {date(r.createdAt)} {r.orderId ? "· achat vérifié" : ""}</span></p>
               <p className="mt-2 text-sm" dir={r.locale === "ar" ? "rtl" : "ltr"}>{r.text}</p>
               {status === "pending" && <div className="mt-3 flex gap-2"><Btn disabled={busy} onClick={() => run(() => moderate({ id: r._id, status: "approved" }), "Avis publié")}>Publier</Btn><Btn tone="danger" disabled={busy} onClick={() => run(() => moderate({ id: r._id, status: "rejected" }), "Avis refusé")}>Refuser</Btn></div>}
             </li>

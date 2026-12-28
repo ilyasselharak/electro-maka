@@ -19,9 +19,9 @@ export default function Delivery() {
   return (
     <>
       <PageHeader title="Livraison & paiement" subtitle="Frais par ville, livraison offerte au-delà d'un montant, paiement à la livraison par ville." actions={<Btn onClick={() => setD({ zoneId: "", city: { fr: "", ar: "" }, fee: 0, freeFrom: null, days: { fr: "", ar: "" }, cod: true, active: true, order: zones.length })}><Plus className="h-4 w-4" /> Ville</Btn>} />
-      <p className="mb-6 text-sm text-ink-600">Les moyens de paiement globaux (paiement à la livraison, virement, WhatsApp) se règlent dans <Link href="/admin/parametres" className="font-semibold text-navy underline">Paramètres</Link>.</p>
+      <p className="mb-6 text-sm text-ink-600">Les moyens de paiement globaux (paiement à la livraison, virement, WhatsApp) se règlent dans <Link href="/admin/parametres" className="font-semibold text-ink underline">Paramètres</Link>.</p>
       {zones.some((z) => z.placeholder) && (
-        <p className="mb-6 border-s-4 border-enamel bg-white p-4 text-sm text-navy">
+        <p className="mb-6 border-s-4 border-safran bg-white p-4 text-sm text-ink">
           <strong>{zones.filter((z) => z.placeholder).length} villes ont des valeurs provisoires.</strong> Ouvrez chaque ville, saisissez les vrais frais et délais, enregistrez, puis cochez « Frais et délais de livraison vérifiés » dans Paramètres. D&apos;ici là, la boutique n&apos;affiche et ne facture aucun frais.
         </p>
       )}
@@ -41,14 +41,14 @@ export default function Delivery() {
           </div>
         </Card>
       )}
-      <div className="overflow-x-auto border border-line bg-porcelain">
+      <div className="overflow-x-auto border border-line bg-chaux">
         <table className="w-full text-sm">
-          <thead className="bg-porcelain-200 text-left text-xs text-ink-500"><tr><th className="px-4 py-3">Ville</th><th className="px-4 py-3">Frais</th><th className="px-4 py-3">Offerte dès</th><th className="px-4 py-3">Délai</th><th className="px-4 py-3">COD</th><th className="px-4 py-3">État</th></tr></thead>
+          <thead className="bg-chaux-200 text-left text-xs text-ink-500"><tr><th className="px-4 py-3">Ville</th><th className="px-4 py-3">Frais</th><th className="px-4 py-3">Offerte dès</th><th className="px-4 py-3">Délai</th><th className="px-4 py-3">COD</th><th className="px-4 py-3">État</th></tr></thead>
           <tbody>
             {zones.map((z) => (
               <tr key={z._id} className="border-t border-line">
-                <td className="px-4 py-3"><button type="button" className="font-medium text-navy hover:underline" onClick={() => { const { _id, _creationTime, placeholder: _p, ...rest } = z; setD({ ...rest, freeFrom: rest.freeFrom ?? null, id: _id }); }}>{z.city.fr}</button> <span className="text-ink-500" dir="rtl">{z.city.ar}</span></td>
-                <td className="px-4 py-3 tabular-nums">{z.placeholder ? <span className="font-semibold text-cobalt">Provisoire</span> : z.fee ? mad(z.fee) : "Offerte"}</td>
+                <td className="px-4 py-3"><button type="button" className="font-medium text-ink hover:underline" onClick={() => { const { _id, _creationTime, placeholder: _p, ...rest } = z; setD({ ...rest, freeFrom: rest.freeFrom ?? null, id: _id }); }}>{z.city.fr}</button> <span className="text-ink-500" dir="rtl">{z.city.ar}</span></td>
+                <td className="px-4 py-3 tabular-nums">{z.placeholder ? <span className="font-semibold text-fes">Provisoire</span> : z.fee ? mad(z.fee) : "Offerte"}</td>
                 <td className="px-4 py-3 tabular-nums">{z.freeFrom ? mad(z.freeFrom) : "—"}</td>
                 <td className="px-4 py-3">{z.days.fr}</td>
                 <td className="px-4 py-3">{z.cod ? "✓" : "—"}</td>

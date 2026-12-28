@@ -31,11 +31,11 @@ export default async function GuidesPage() {
         {posts.map((p) => (
           <li key={p.slug}>
             <Link href={localePath(locale, `/guides/${p.slug}`)} className="group block">
-              <div className={`relative aspect-[16/10] overflow-hidden rounded-[6px] ${p.cover.startsWith("/images/atelier/") ? "plaque" : "border border-line bg-white"}`}>
+              <div className={`relative aspect-[16/10] overflow-hidden rounded-[6px] ${p.cover.startsWith("/images/atelier/") ? "panel-3d" : "border border-line bg-white"}`}>
                 <Image src={p.cover} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-4" />
               </div>
               <p className="mt-4 text-[0.88rem] text-ink-500">{p.readingMinutes} {dict.home.minutes}</p>
-              <h2 className="mt-2 text-[1.4rem] font-semibold leading-snug text-navy group-hover:text-cobalt">{p.title[locale]}</h2>
+              <h2 className="mt-2 text-[1.4rem] font-semibold leading-snug text-ink group-hover:text-fes">{p.title[locale]}</h2>
               <p className="mt-2 text-[0.94rem] leading-relaxed text-ink-600">{p.excerpt[locale]}</p>
             </Link>
           </li>

@@ -34,12 +34,12 @@ function Done({ number, whatsapp, order }: { number: string; whatsapp: string; o
   const msg = encodeURIComponent(`${locale === "ar" ? "مرحباً، رقم طلبي" : "Bonjour, ma commande n°"} ${number}`);
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-headline font-semibold text-navy">
+      <h1 className="text-headline font-semibold text-ink">
         {dict.confirmation.title}
       </h1>
       {number && (
         <p className="mt-4 text-ink-600">
-          {dict.confirmation.number} <strong className="font-semibold text-navy" dir="ltr">{number}</strong>
+          {dict.confirmation.number} <strong className="font-semibold text-ink" dir="ltr">{number}</strong>
         </p>
       )}
       <p className="mt-3 max-w-[60ch] text-ink-600">{dict.confirmation.text}</p>
@@ -49,7 +49,7 @@ function Done({ number, whatsapp, order }: { number: string; whatsapp: string; o
             {order.items.map((i) => (
               <li key={i.sku} className="flex items-center gap-4 py-3">
                 <span className="relative h-16 w-16 shrink-0">{i.image && <Image src={i.image} alt="" fill sizes="64px" className="object-contain" />}</span>
-                <span className="flex-1 text-sm text-navy">{i.name} × {i.qty}</span>
+                <span className="flex-1 text-sm text-ink">{i.name} × {i.qty}</span>
                 <span className="text-sm font-semibold tabular-nums">{formatMAD(i.unitPrice * i.qty, locale)}</span>
               </li>
             ))}
@@ -57,7 +57,7 @@ function Done({ number, whatsapp, order }: { number: string; whatsapp: string; o
           <dl className="mt-4 space-y-1.5 border-t border-line pt-4 text-sm">
             <div className="flex justify-between"><dt>{dict.checkout.deliveryFee} · {order.city}</dt><dd>{order.deliveryPending ? dict.checkout.feePending : order.deliveryFee === 0 ? dict.checkout.free : formatMAD(order.deliveryFee, locale)}</dd></div>
             {order.discount > 0 && <div className="flex justify-between"><dt>{dict.checkout.discount}</dt><dd>−{formatMAD(order.discount, locale)}</dd></div>}
-            <div className="flex justify-between text-base font-semibold text-navy"><dt>{order.deliveryPending ? dict.checkout.totalPending : dict.checkout.total}</dt><dd>{formatMAD(order.total, locale)}</dd></div>
+            <div className="flex justify-between text-base font-semibold text-ink"><dt>{order.deliveryPending ? dict.checkout.totalPending : dict.checkout.total}</dt><dd>{formatMAD(order.total, locale)}</dd></div>
           </dl>
         </div>
       )}

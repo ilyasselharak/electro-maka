@@ -44,7 +44,7 @@ export default async function DeliveryPage() {
       <PageIntro title={dict.footer.delivery} />
       <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
         <section aria-labelledby="zones">
-          <h2 id="zones" className="text-title font-semibold text-navy">{confirmed ? (ar ? "المدن والرسوم" : "Villes et frais") : ar ? "المدن" : "Villes"}</h2>
+          <h2 id="zones" className="text-title font-semibold text-ink">{confirmed ? (ar ? "المدن والرسوم" : "Villes et frais") : ar ? "المدن" : "Villes"}</h2>
           {confirmed ? (
             <table className="mt-5 w-full bg-white text-[0.97rem]">
               <thead>
@@ -57,7 +57,7 @@ export default async function DeliveryPage() {
               <tbody>
                 {zones.map((z) => (
                   <tr key={z.id} className="border-b border-line">
-                    <td className="p-3 font-medium text-navy">{z.city[locale]}</td>
+                    <td className="p-3 font-medium text-ink">{z.city[locale]}</td>
                     <td className="p-3 tabular-nums">
                       {z.fee === 0 ? dict.checkout.free : formatMAD(z.fee, locale)}
                       {z.freeFrom ? <span className="block text-[0.85rem] text-ink-500">{ar ? "مجاني ابتداءً من" : "Offerte dès"} {formatMAD(z.freeFrom, locale)}</span> : null}
@@ -72,7 +72,7 @@ export default async function DeliveryPage() {
               <p className="mt-3 max-w-[60ch] leading-relaxed text-ink-600">{dict.checkout.feePendingText}</p>
               <ul className="mt-5 grid grid-cols-2 border-t border-line-strong sm:grid-cols-3">
                 {zones.map((z) => (
-                  <li key={z.id} className="border-b border-line py-2.5 font-medium text-navy">{z.city[locale]}</li>
+                  <li key={z.id} className="border-b border-line py-2.5 font-medium text-ink">{z.city[locale]}</li>
                 ))}
               </ul>
             </>
@@ -81,7 +81,7 @@ export default async function DeliveryPage() {
         <dl className="space-y-8">
           {rows.map(([q, a]) => (
             <div key={q}>
-              <dt className="text-title font-semibold text-navy">{q}</dt>
+              <dt className="text-title font-semibold text-ink">{q}</dt>
               <dd className="mt-3 max-w-[60ch] leading-relaxed text-ink-600">{a}</dd>
             </div>
           ))}

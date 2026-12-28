@@ -39,7 +39,7 @@ export function WishlistView({ brands, whatsapp }: { brands: Pick<Brand, "slug" 
   if (!products.length)
     return (
       <div className="flex flex-col items-center border border-line-strong bg-white py-20 text-center">
-        <p className="text-lg font-medium text-navy">{dict.wishlist.empty}</p>
+        <p className="text-lg font-medium text-ink">{dict.wishlist.empty}</p>
         <p className="mt-2 text-sm text-ink-600">{dict.wishlist.hint}</p>
         <Link href={href("/boutique")} className={buttonClass("outline", "md", "mt-8")}>{dict.cart.emptyCta}</Link>
       </div>
@@ -57,7 +57,7 @@ export function CompareView({ brands }: { brands: Pick<Brand, "slug" | "name">[]
   if (!products.length)
     return (
       <div className="border border-line-strong bg-white py-20 text-center">
-        <p className="text-lg font-medium text-navy">{dict.compare.empty}</p>
+        <p className="text-lg font-medium text-ink">{dict.compare.empty}</p>
         <Link href={href("/boutique")} className={buttonClass("outline", "md", "mt-8")}>{dict.cart.emptyCta}</Link>
       </div>
     );
@@ -74,13 +74,13 @@ export function CompareView({ brands }: { brands: Pick<Brand, "slug" | "name">[]
               <th key={p.slug} scope="col" className="w-64 px-3 pb-6 text-start align-top font-normal">
                 <div className="relative aspect-square border border-line bg-white">
                   {p.images[0] && <Image src={p.images[0].src} alt={t(p.images[0].alt)} fill sizes="256px" className="object-contain p-3" />}
-                  <button type="button" onClick={() => toggle(p.slug)} className="absolute end-2 top-2 grid h-8 w-8 place-items-center rounded-[4px] bg-porcelain-200 text-navy" aria-label={dict.product.compareRemove}>
+                  <button type="button" onClick={() => toggle(p.slug)} className="absolute end-2 top-2 grid h-8 w-8 place-items-center rounded-[4px] bg-chaux-200 text-ink" aria-label={dict.product.compareRemove}>
                     <X className="h-4 w-4" />
                   </button>
                 </div>
                 <p className="label mt-4">{brandName.get(p.brand)}</p>
-                <Link href={href(`/produit/${p.slug}`)} className="mt-1 block font-medium text-navy hover:underline">{t(p.name)}</Link>
-                <p className="mt-2 text-base font-semibold text-navy">{formatMAD(p.price, locale)}</p>
+                <Link href={href(`/produit/${p.slug}`)} className="mt-1 block font-medium text-ink hover:underline">{t(p.name)}</Link>
+                <p className="mt-2 text-base font-semibold text-ink">{formatMAD(p.price, locale)}</p>
                 <AddToCartButton product={p} className="mt-4 h-11 w-full px-4 text-[0.8rem]" />
               </th>
             ))}
@@ -91,7 +91,7 @@ export function CompareView({ brands }: { brands: Pick<Brand, "slug" | "name">[]
             <tr key={key} className="border-t border-line">
               <th scope="row" className="py-3 pe-4 text-start font-normal text-ink-600">{l.label}</th>
               {products.map((p) => (
-                <td key={p.slug} className="px-3 py-3 font-medium text-navy">{(p.specs.find((s) => s.label.fr === key) && t(p.specs.find((s) => s.label.fr === key)!.value)) || "—"}</td>
+                <td key={p.slug} className="px-3 py-3 font-medium text-ink">{(p.specs.find((s) => s.label.fr === key) && t(p.specs.find((s) => s.label.fr === key)!.value)) || "—"}</td>
               ))}
             </tr>
           ))}

@@ -13,7 +13,7 @@ export default async function WishlistPage() {
   const boot = await getBootstrap();
   return (
     <div className="container-x pb-24 pt-[calc(var(--header-h)+2.25rem)]">
-      <h1 className="mb-8 text-headline font-semibold text-navy">{dict.wishlist.title}</h1>
+      <h1 className="mb-8 text-headline font-semibold text-ink">{dict.wishlist.title}</h1>
       <WishlistView brands={boot.brands} whatsapp={boot.settings.whatsapp} />
     </div>
   );

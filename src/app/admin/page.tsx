@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 function Kpi({ label, value, prev, format = (n: number) => String(n) }: { label: string; value: number; prev?: number; format?: (n: number) => string }) {
   const delta = prev !== undefined && prev > 0 ? Math.round(((value - prev) / prev) * 100) : null;
   return (
-    <div className="border border-line bg-porcelain p-5">
+    <div className="border border-line bg-chaux p-5">
       <p className="text-xs font-semibold text-ink-500">{label}</p>
-      <p className="mt-3 text-[1.7rem] font-medium tabular-nums tracking-tight text-navy">{format(value)}</p>
+      <p className="mt-3 text-[1.7rem] font-medium tabular-nums tracking-tight text-ink">{format(value)}</p>
       {delta !== null && (
         <p className={cn("mt-1 inline-flex items-center gap-1 text-xs font-semibold", delta >= 0 ? "text-success" : "text-danger")}>
           {delta >= 0 ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
@@ -37,7 +37,7 @@ export default function Dashboard() {
         actions={
           <div className="flex border border-line-strong">
             {[7, 30, 90].map((d) => (
-              <button key={d} type="button" onClick={() => setDays(d)} aria-pressed={days === d} className={cn("h-10 px-4 text-sm font-semibold", days === d ? "bg-cobalt text-porcelain" : "text-navy")}>
+              <button key={d} type="button" onClick={() => setDays(d)} aria-pressed={days === d} className={cn("h-10 px-4 text-sm font-semibold", days === d ? "bg-fes text-chaux" : "text-ink")}>
                 {d} j
               </button>
             ))}
@@ -56,7 +56,7 @@ export default function Dashboard() {
           </div>
           {(s.pending > 0 || s.lowStock > 0) && (
             <div className="flex flex-wrap gap-3">
-              {s.pending > 0 && <Link href="/admin/commandes?status=pending" className="inline-flex items-center gap-2 bg-enamel/25 px-4 py-2.5 text-sm font-semibold text-cobalt"><AlertTriangle className="h-4 w-4" /> {s.pending} commande(s) à confirmer</Link>}
+              {s.pending > 0 && <Link href="/admin/commandes?status=pending" className="inline-flex items-center gap-2 bg-safran/25 px-4 py-2.5 text-sm font-semibold text-fes"><AlertTriangle className="h-4 w-4" /> {s.pending} commande(s) à confirmer</Link>}
               {s.lowStock > 0 && <Link href="/admin/inventaire?low=1" className="inline-flex items-center gap-2 bg-danger/10 px-4 py-2.5 text-sm font-semibold text-danger"><AlertTriangle className="h-4 w-4" /> {s.lowStock} référence(s) en stock bas</Link>}
             </div>
           )}
@@ -79,7 +79,7 @@ export default function Dashboard() {
                   return (
                     <li key={c.city}>
                       <div className="flex justify-between"><span>{c.city}</span><span className="tabular-nums text-ink-500">{c.orders}</span></div>
-                      <div className="mt-1 h-1.5 bg-cobalt/10"><div className="h-full bg-cobalt" style={{ width: `${(c.orders / max) * 100}%` }} /></div>
+                      <div className="mt-1 h-1.5 bg-fes/10"><div className="h-full bg-fes" style={{ width: `${(c.orders / max) * 100}%` }} /></div>
                     </li>
                   );
                 })}

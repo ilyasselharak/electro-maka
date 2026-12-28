@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Beiruti, Special_Gothic, Vazirmatn } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { Suspense } from "react";
 import "../globals.css";
 import { GoogleTagManager, GTM_ID } from "@/components/google-tag-manager";
@@ -18,10 +18,12 @@ import { genuineDiscount } from "@/lib/money";
 import { getBootstrap, getProducts } from "@/server/catalog";
 import { getLocale } from "@/server/locale";
 
+// Direction A "Bon de livraison": IBM Plex Sans (FR) and IBM Plex Sans Arabic (AR) are one family, so both shops look alike.
 // The Latin face comes first in both stacks, so its fallback (which has Arabic glyphs) must stay out of the variable.
-const latin = Special_Gothic({ subsets: ["latin"], axes: ["wdth"], variable: "--font-latin", display: "swap", adjustFontFallback: false });
-const arabic = Vazirmatn({ subsets: ["arabic"], variable: "--font-ar", display: "swap", preload: false });
-const arabicDisplay = Beiruti({ subsets: ["arabic"], variable: "--font-ar-display", display: "swap", preload: false });
+const latin = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-latin", display: "swap", adjustFontFallback: false });
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-ar", display: "swap" });
+// Slip figures only: prices, model references, order numbers.
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-plex-mono", display: "swap", preload: false });
 
 /** Locale-specific shell (ar/fr are both prerendered at build): allowed to block on navigation. */
 export const instant = false;
@@ -47,7 +49,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: "#F2F5FA",
+  themeColor: "#F5F8F6",
   width: "device-width",
   initialScale: 1,
 };
@@ -60,9 +62,9 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[lang]">)
   const a = boot.settings.analytics;
   const navCategories = boot.categories.map(({ slug, name, image, synonyms }) => ({ slug, name, image, synonyms }));
   return (
-    <html lang={lang} dir={dir(lang)} className={`${latin.variable} ${arabic.variable} ${arabicDisplay.variable}`}>
+    <html lang={lang} dir={dir(lang)} className={`${latin.variable} ${arabic.variable} ${mono.variable}`}>
       <body className="min-h-dvh antialiased">
-        <a href="#main" className="sr-only z-[100] bg-cobalt px-4 py-3 text-porcelain focus:not-sr-only focus:fixed focus:start-4 focus:top-4">
+        <a href="#main" className="sr-only z-[100] bg-fes px-4 py-3 text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4">
           {dict.nav.skip}
         </a>
         <I18nProvider locale={lang} dict={dict}>

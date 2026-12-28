@@ -29,7 +29,7 @@ export default function Taxonomy() {
           <ul className="divide-y divide-line text-sm">
             {cats.map((c) => (
               <li key={c._id} className="flex items-center justify-between py-2.5">
-                <button type="button" className="text-left font-medium text-navy hover:underline" onClick={() => setCat({ id: c._id, slug: c.slug, name: c.name, tagline: c.tagline, description: c.description, guide: c.guide, synonyms: c.synonyms, image: c.image, filters: c.filters, order: c.order, active: c.active })}>{c.name.fr} <span className="text-ink-500" dir="rtl">· {c.name.ar}</span></button>
+                <button type="button" className="text-left font-medium text-ink hover:underline" onClick={() => setCat({ id: c._id, slug: c.slug, name: c.name, tagline: c.tagline, description: c.description, guide: c.guide, synonyms: c.synonyms, image: c.image, filters: c.filters, order: c.order, active: c.active })}>{c.name.fr} <span className="text-ink-500" dir="rtl">· {c.name.ar}</span></button>
                 <span className="text-xs text-ink-500">{c.productCount} produits{!c.active && " · masquée"}</span>
               </li>
             ))}
@@ -39,7 +39,7 @@ export default function Taxonomy() {
           <ul className="divide-y divide-line text-sm">
             {brands.map((b) => (
               <li key={b._id} className="flex items-center justify-between py-2.5">
-                <button type="button" className="font-medium text-navy hover:underline" onClick={() => setBrand({ id: b._id, slug: b.slug, name: b.name, origin: b.origin, description: b.description, logo: b.logo, active: b.active })}>{b.name}</button>
+                <button type="button" className="font-medium text-ink hover:underline" onClick={() => setBrand({ id: b._id, slug: b.slug, name: b.name, origin: b.origin, description: b.description, logo: b.logo, active: b.active })}>{b.name}</button>
                 <span className="text-xs text-ink-500">{b.productCount} produits</span>
               </li>
             ))}

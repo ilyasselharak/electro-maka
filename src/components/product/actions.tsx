@@ -28,12 +28,12 @@ export function WishlistButton({ slug, className, size = "md" }: { slug: string;
       aria-pressed={on}
       aria-label={on ? dict.product.wishlistRemove : dict.product.wishlistAdd}
       className={cn(
-        "grid place-items-center rounded-[4px] text-navy transition-colors hover:bg-cobalt-100",
+        "grid place-items-center rounded-[4px] text-ink transition-colors hover:bg-menthe",
         size === "sm" ? "h-10 w-10" : "h-11 w-11",
         className,
       )}
     >
-      <Heart className={cn("h-[18px] w-[18px] transition", on && "fill-cobalt stroke-cobalt")} strokeWidth={1.5} />
+      <Heart className={cn("h-[18px] w-[18px] transition", on && "fill-fes stroke-fes")} strokeWidth={1.5} />
     </button>
   );
 }
@@ -50,7 +50,7 @@ export function CompareButton({ slug, className }: { slug: string; className?: s
       type="button"
       onClick={() => setFull(!toggle(slug))}
       aria-pressed={on}
-      className={cn("inline-flex items-center gap-2 text-[0.95rem] font-medium text-navy hover:text-cobalt", className)}
+      className={cn("inline-flex items-center gap-2 text-[0.95rem] font-medium text-ink hover:text-fes", className)}
     >
       <GitCompareArrows className="h-4 w-4" strokeWidth={1.6} />
       {full ? dict.compare.max : on ? dict.product.compareRemove : dict.product.compareAdd}
@@ -80,7 +80,7 @@ export function AddToCartButton({ product, sku, qty = 1, className, variant = "f
   };
   if (variant === "icon")
     return (
-      <button type="button" onClick={onClick} disabled={out} aria-label={dict.product.addToCart} className={cn("grid h-11 w-11 place-items-center rounded-[4px] bg-cobalt text-porcelain transition hover:bg-cobalt-700 disabled:opacity-40", className)}>
+      <button type="button" onClick={onClick} disabled={out} aria-label={dict.product.addToCart} className={cn("grid h-11 w-11 place-items-center rounded-[4px] bg-fes text-chaux transition hover:bg-fes-700 disabled:opacity-40", className)}>
         {done ? <Check className="h-[18px] w-[18px]" /> : <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.6} />}
       </button>
     );
@@ -89,7 +89,7 @@ export function AddToCartButton({ product, sku, qty = 1, className, variant = "f
       type="button"
       onClick={onClick}
       disabled={out}
-      className={cn("inline-flex h-14 items-center justify-center gap-2.5 rounded-[4px] bg-cobalt px-8 text-[0.92rem] font-semibold text-porcelain transition hover:bg-cobalt-700 disabled:opacity-45", className)}
+      className={cn("inline-flex h-14 items-center justify-center gap-2.5 rounded-[4px] bg-fes px-8 text-[0.92rem] font-semibold text-chaux transition hover:bg-fes-700 disabled:opacity-45", className)}
     >
       {done ? <Check className="h-[18px] w-[18px]" /> : <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.6} />}
       {out ? dict.product.outOfStock : done ? dict.product.added : dict.product.addToCart}

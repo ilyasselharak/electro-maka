@@ -85,24 +85,24 @@ function Editor({ id, isNew, initial }: { id: string; isNew: boolean; initial: D
 
   return (
     <>
-      <Link href="/admin/produits" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-600 hover:text-navy"><ArrowLeft className="h-4 w-4" /> Produits</Link>
+      <Link href="/admin/produits" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-600 hover:text-ink"><ArrowLeft className="h-4 w-4" /> Produits</Link>
       <PageHeader
         title={d.name.fr || "Nouveau produit"}
         subtitle={d.sku ? `SKU ${d.sku}` : undefined}
         actions={
           <>
-            {!isNew && <a href={`/fr/produit/${d.slug}`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 border border-line-strong px-4 text-sm font-semibold text-navy"><ExternalLink className="h-4 w-4" /> Voir</a>}
+            {!isNew && <a href={`/fr/produit/${d.slug}`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 border border-line-strong px-4 text-sm font-semibold text-ink"><ExternalLink className="h-4 w-4" /> Voir</a>}
             {!isNew && d.status !== "archived" && <Btn tone="danger" disabled={busy} onClick={() => run(() => setStatus({ id: id as never, status: "archived" }), "Produit archivé").then(() => up({ status: "archived" }))}>Archiver</Btn>}
             <Btn disabled={busy} onClick={submit}>{busy ? "Enregistrement…" : "Enregistrer"}</Btn>
           </>
         }
       />
       {issues.length > 0 && (
-        <ul className="mb-6 space-y-1 border-l-2 border-enamel bg-enamel/10 px-4 py-3 text-sm text-cobalt">{issues.map((i) => <li key={i}>• {i}</li>)}</ul>
+        <ul className="mb-6 space-y-1 border-l-2 border-safran bg-safran/10 px-4 py-3 text-sm text-fes">{issues.map((i) => <li key={i}>• {i}</li>)}</ul>
       )}
       <div role="tablist" className="no-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-line">
         {TABS.map((t) => (
-          <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={cn("h-11 shrink-0 border-b-2 px-4 text-sm font-semibold", tab === t ? "border-cobalt text-navy" : "border-transparent text-ink-500 hover:text-navy")}>{t}</button>
+          <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={cn("h-11 shrink-0 border-b-2 px-4 text-sm font-semibold", tab === t ? "border-fes text-ink" : "border-transparent text-ink-500 hover:text-ink")}>{t}</button>
         ))}
       </div>
 

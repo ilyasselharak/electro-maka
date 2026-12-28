@@ -38,7 +38,7 @@ export function AuthForm() {
     >
       <div role="tablist" className="grid grid-cols-2 overflow-hidden rounded-[4px] border border-line-strong bg-white">
         {(["in", "up"] as const).map((m) => (
-          <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`h-11 text-sm font-semibold ${mode === m ? "bg-cobalt text-porcelain" : "text-navy"}`}>
+          <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`h-11 text-sm font-semibold ${mode === m ? "bg-fes text-chaux" : "text-ink"}`}>
             {m === "in" ? dict.account.signIn : dict.account.signUp}
           </button>
         ))}
@@ -71,7 +71,7 @@ export function AccountPanel() {
   const role = (data.user as { role?: string }).role;
   return (
     <div className="space-y-8">
-      <p className="text-xl text-navy">
+      <p className="text-xl text-ink">
         {dict.account.welcome} <strong className="font-semibold">{data.user.name}</strong>
       </p>
       <p className="text-sm text-ink-600" dir="ltr">{data.user.email}</p>
