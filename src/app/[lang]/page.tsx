@@ -32,7 +32,7 @@ export default async function HomePage() {
     return m;
   }, {});
   const base = { locale: lang, dict };
-  const shop = { ...base, brands: boot.brands, whatsapp: boot.settings.whatsapp };
+  const shop = { ...base, brands: boot.brands, whatsapp: boot.settings.whatsapp, cod: boot.settings.codEnabled };
   const pick = (f: (p: (typeof products)[number]) => unknown) => products.filter(f).slice(0, 8);
 
   const render: Record<string, React.ReactNode> = {

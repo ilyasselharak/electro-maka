@@ -27,7 +27,8 @@ type EventName =
   | "begin_checkout"
   | "purchase"
   | "search"
-  | "whatsapp_click";
+  | "whatsapp_click"
+  | "share";
 
 type Params = {
   currency?: "MAD";
@@ -40,6 +41,10 @@ type Params = {
   coupon?: string;
   search_term?: string;
   context?: string;
+  /** GA4 "share" event */
+  method?: string;
+  content_type?: string;
+  item_id?: string;
 };
 
 declare global {

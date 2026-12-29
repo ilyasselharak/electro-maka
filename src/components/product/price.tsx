@@ -2,18 +2,19 @@ import { cn } from "@/lib/utils";
 import { formatMAD, genuineDiscount } from "@/lib/money";
 import type { Locale } from "@/lib/i18n/config";
 
-export function Price({ price, compareAt, locale, size = "md", className, previousLabel }: { price: number; compareAt?: number | null; locale: Locale; size?: "sm" | "md" | "lg"; className?: string; previousLabel: string }) {
+/** Price in DH, in Plex Mono like the figures of a delivery slip. `band` puts the Safran highlight behind it (cards). */
+export function Price({ price, compareAt, locale, size = "md", className, previousLabel, band = false }: { price: number; compareAt?: number | null; locale: Locale; size?: "sm" | "md" | "lg"; className?: string; previousLabel: string; band?: boolean }) {
   const d = genuineDiscount(price, compareAt);
   return (
     <div className={cn("flex flex-wrap items-baseline gap-x-2.5 gap-y-1", className)}>
-      <span className={cn("font-semibold tabular-nums text-ink", size === "lg" ? "font-wide text-[2rem]" : size === "md" ? "text-[1.12rem]" : "text-[0.92rem]")}>{formatMAD(price, locale)}</span>
+      <bdi className={cn("font-price text-ink", band && "price-band", size === "lg" ? "text-[2rem] leading-none lg:text-[2.5rem]" : size === "md" ? "text-[1.15rem] sm:text-[1.25rem]" : "text-[0.95rem]")}>{formatMAD(price, locale)}</bdi>
       {d && (
         <>
-          <span className={cn("tabular-nums text-ink-500 line-through decoration-1", size === "lg" ? "text-base" : "text-[0.82rem]")}>
+          <span className={cn("font-price text-ink-500 line-through decoration-1", size === "lg" ? "text-base" : "text-[0.82rem]")}>
             <span className="sr-only">{previousLabel} : </span>
             {formatMAD(d.compareAt, locale)}
           </span>
-          <span className="text-[0.85rem] font-semibold text-fes">−{d.pct}%</span>
+          <span className="text-[0.85rem] font-semibold text-cachet">−{d.pct}%</span>
         </>
       )}
     </div>

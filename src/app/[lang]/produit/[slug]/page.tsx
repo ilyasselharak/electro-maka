@@ -82,6 +82,8 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
   const category = boot.categories.find((c) => c.slug === p.category);
   const related: Product[] = [...all.filter((x) => x.category === p.category && x.slug !== p.slug), ...all.filter((x) => x.brand === p.brand && x.category !== p.category)].slice(0, 4);
   const fee = countryFee(boot.settings, boot.deliveryZones);
+  // Lowest confirmed fee, only when every active city is confirmed by the owner (same rule as countryFee).
+  const deliveryFrom = fee == null ? null : Math.min(...boot.deliveryZones.map((z) => z.fee));
   const crumbs = [
     { name: dict.nav.home, path: "/" },
     ...(category ? [{ name: category.name[locale], path: `/categorie/${category.slug}` }] : []),
@@ -95,7 +97,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
         <Breadcrumbs locale={locale} items={crumbs} label={dict.nav.home} />
         <div className="mt-7 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14 xl:gap-20">
           <ProductGallery product={p} />
-          <PurchasePanel product={p} brandName={brand?.name ?? p.brand} categoryName={category?.name[locale] ?? ""} whatsapp={boot.settings.whatsapp} codEnabled={boot.settings.codEnabled} />
+          <PurchasePanel product={p} brandName={brand?.name ?? p.brand} categoryName={category?.name[locale] ?? ""} whatsapp={boot.settings.whatsapp} codEnabled={boot.settings.codEnabled} deliveryFrom={deliveryFrom} />
         </div>
       </div>
 
@@ -163,7 +165,7 @@ async function ProductContent({ params }: Pick<PageProps<"/[lang]/produit/[slug]
       {related.length > 0 && (
         <section className="container-x py-20" aria-labelledby="related-title">
           <h2 id="related-title" className="mb-10 text-title font-semibold text-ink">{dict.product.related}</h2>
-          <ProductGrid products={related} brands={boot.brands} whatsapp={boot.settings.whatsapp} listName="related" rail />
+          <ProductGrid products={related} brands={boot.brands} whatsapp={boot.settings.whatsapp} listName="related" rail cod={boot.settings.codEnabled} />
         </section>
       )}
       <RecentlyViewed exclude={p.slug} />

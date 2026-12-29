@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import type { Brand, Product } from "@/lib/types";
 
 /** Product grid / rail that reports `view_item_list` once when it enters the viewport. */
-export function ProductGrid({ products, brands, whatsapp, listName, rail = false, layout = "grid", priorityCount = 0 }: { products: Product[]; brands: Pick<Brand, "slug" | "name">[]; whatsapp: string; listName: string; rail?: boolean; layout?: "grid" | "list"; priorityCount?: number }) {
+export function ProductGrid({ products, brands, whatsapp, listName, rail = false, layout = "grid", priorityCount = 0, cod = true }: { products: Product[]; brands: Pick<Brand, "slug" | "name">[]; whatsapp: string; listName: string; rail?: boolean; layout?: "grid" | "list"; priorityCount?: number; cod?: boolean }) {
   const ref = useRef<HTMLUListElement>(null);
   const names = new Map(brands.map((b) => [b.slug, b.name]));
   const key = `${listName}:${products.map((p) => p.sku).join(",")}`;
@@ -36,7 +36,7 @@ export function ProductGrid({ products, brands, whatsapp, listName, rail = false
     >
       {products.map((p, i) => (
         <li key={p.id}>
-          <ProductCard product={p} layout={layout} priority={i < priorityCount} ctx={{ brandName: names.get(p.brand) ?? p.brand, whatsapp, listName, index: i }} />
+          <ProductCard product={p} layout={layout} priority={i < priorityCount} ctx={{ brandName: names.get(p.brand) ?? p.brand, whatsapp, listName, index: i, cod }} />
         </li>
       ))}
     </ul>

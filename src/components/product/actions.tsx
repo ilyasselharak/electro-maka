@@ -1,12 +1,12 @@
 "use client";
 
-import { Check, GitCompareArrows, Heart, ShoppingBag } from "lucide-react";
+import { Check, GitCompareArrows, Heart, Share2, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/components/providers/i18n";
 import { track, toItem } from "@/lib/analytics";
 import { useCart, useCompare, useHydrated, useWishlist } from "@/lib/stores";
 import { isRealPhone } from "@/lib/contact";
-import { whatsappLink } from "@/lib/whatsapp";
+import { familyShareLink, whatsappLink } from "@/lib/whatsapp";
 import { absoluteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/lib/types";
@@ -58,9 +58,9 @@ export function CompareButton({ slug, className }: { slug: string; className?: s
   );
 }
 
-type AddProps = { product: Product; sku?: string; qty?: number; className?: string; variant?: "full" | "icon"; listName?: string };
+type AddProps = { product: Product; sku?: string; qty?: number; className?: string; variant?: "full" | "icon"; listName?: string; short?: boolean };
 
-export function AddToCartButton({ product, sku, qty = 1, className, variant = "full", listName }: AddProps) {
+export function AddToCartButton({ product, sku, qty = 1, className, variant = "full", listName, short }: AddProps) {
   const { dict } = useI18n();
   const add = useCart((s) => s.add);
   const setOpen = useCart((s) => s.setOpen);
@@ -92,7 +92,7 @@ export function AddToCartButton({ product, sku, qty = 1, className, variant = "f
       className={cn("inline-flex h-14 items-center justify-center gap-2.5 rounded-[4px] bg-fes px-8 text-[0.92rem] font-semibold text-chaux transition hover:bg-fes-700 disabled:opacity-45", className)}
     >
       {done ? <Check className="h-[18px] w-[18px]" /> : <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.6} />}
-      {out ? dict.product.outOfStock : done ? dict.product.added : dict.product.addToCart}
+      {out ? dict.product.outOfStock : done ? (short ? dict.product.addShort : dict.product.added) : short ? dict.product.addShort : dict.product.addToCart}
     </button>
   );
 }
@@ -120,13 +120,44 @@ export function WhatsAppOrder({ product, sku, qty = 1, number, className, compac
       aria-label={compact ? dict.product.whatsapp : undefined}
       className={cn(
         compact
-          ? "grid h-11 w-11 place-items-center rounded-[4px] bg-white text-[#14593a] transition hover:bg-[#1f7a4d] hover:text-white"
-          : "inline-flex h-14 items-center justify-center gap-2.5 rounded-[4px] border border-[#1f7a4d]/35 px-6 text-[0.9rem] font-semibold text-[#14593a] transition hover:border-[#1f7a4d] hover:bg-[#1f7a4d] hover:text-white",
+          ? "grid h-11 w-11 place-items-center rounded-[4px] bg-[#1f7a4d] text-white transition hover:bg-[#14593a]"
+          : "inline-flex h-14 items-center justify-center gap-2.5 rounded-[4px] bg-[#1f7a4d] px-6 text-[0.95rem] font-semibold text-white transition hover:bg-[#14593a]",
         className,
       )}
     >
       <WhatsAppIcon className="h-[18px] w-[18px]" />
       {!compact && dict.product.whatsapp}
+    </a>
+  );
+}
+
+/**
+ * "Envoyer à la famille": opens WhatsApp with the product name, its price and its link, so the shopper
+ * can send it to the family group. No shop number: the shopper chooses the chat.
+ */
+export function ShareFamily({ product, price, className, compact }: { product: Product; price?: number; className?: string; compact?: boolean }) {
+  const { dict, locale, href, t } = useI18n();
+  const amount = price ?? product.price;
+  const link = familyShareLink(dict.product.shareText, t(product.name), amount, locale, absoluteUrl(href(`/produit/${product.slug}`)));
+  return (
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(e) => {
+        e.stopPropagation();
+        track("share", { method: "whatsapp", content_type: "product", item_id: product.sku });
+      }}
+      aria-label={compact ? `${dict.product.share} (WhatsApp)` : undefined}
+      className={cn(
+        compact
+          ? "grid h-11 w-11 shrink-0 place-items-center rounded-[4px] border border-line-strong bg-white text-[#14593a] transition hover:border-[#1f7a4d]"
+          : "inline-flex min-h-11 items-center gap-2 font-semibold text-[#14593a] underline decoration-[#1f7a4d]/40 underline-offset-[0.3em] hover:decoration-[#1f7a4d]",
+        className,
+      )}
+    >
+      {compact ? <Share2 className="h-[18px] w-[18px] rtl:-scale-x-100" strokeWidth={1.8} aria-hidden /> : <WhatsAppIcon className="h-[18px] w-[18px]" />}
+      {!compact && dict.product.share}
     </a>
   );
 }

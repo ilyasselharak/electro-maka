@@ -1,6 +1,6 @@
 "use client";
 
-import { Minus, Plus } from "lucide-react";
+import { Banknote, Minus, Plus, ShieldCheck, Truck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -10,7 +10,7 @@ import { formatMAD, genuineDiscount } from "@/lib/money";
 import { useCart, useHydrated, useRecent } from "@/lib/stores";
 import { cn } from "@/lib/utils";
 import type { Finish, Product } from "@/lib/types";
-import { AddToCartButton, CompareButton, WhatsAppOrder, WishlistButton } from "./actions";
+import { AddToCartButton, CompareButton, ShareFamily, WhatsAppOrder, WishlistButton } from "./actions";
 import { Price, StockStatus } from "./price";
 
 const SWATCH: Record<Finish, string> = {
@@ -22,7 +22,12 @@ const SWATCH: Record<Finish, string> = {
   blue: "#2b4fb5",
 };
 
-export function PurchasePanel({ product, brandName, categoryName, whatsapp, codEnabled }: { product: Product; brandName: string; categoryName: string; whatsapp: string; codEnabled: boolean }) {
+/**
+ * Product decision block, "Bon de livraison": price in DH, stock, cash on delivery, delivery and warranty on one slip,
+ * then the buttons and the "Envoyer à la famille" share. Only real values: the delivery fee shows only when the owner
+ * confirmed every city (`deliveryFrom`), otherwise the honest "confirmés par téléphone" line. No delay, no return terms.
+ */
+export function PurchasePanel({ product, brandName, categoryName, whatsapp, codEnabled, deliveryFrom = null }: { product: Product; brandName: string; categoryName: string; whatsapp: string; codEnabled: boolean; deliveryFrom?: number | null }) {
   const { dict, locale, href, t } = useI18n();
   const router = useRouter();
   const [sku, setSku] = useState(product.variants[0]?.sku ?? product.sku);
@@ -69,21 +74,51 @@ export function PurchasePanel({ product, brandName, categoryName, whatsapp, codE
             <bdi>{brandName}</bdi>
             {categoryName && <>{locale === "ar" ? "، " : ", "}{categoryName}</>}
           </p>
-          <h1 className="font-wide mt-2 text-[clamp(1.4rem,2.5vw,2.3rem)] font-semibold leading-[1.12] text-ink">{t(product.name)}</h1>
+          <h1 className="font-wide mt-2 text-[1.5rem] font-semibold leading-[1.2] text-ink lg:text-[2.125rem] rtl:text-[1.62rem] rtl:leading-[1.4] lg:rtl:text-[2.3rem]">{t(product.name)}</h1>
           <p className="mt-2 text-[0.85rem] text-ink-500">
-            {dict.product.sku} <bdi>{variant?.sku ?? product.sku}</bdi>
-            {product.modelRef && <> · <bdi>{product.modelRef}</bdi></>}
+            {dict.product.sku} <bdi className="font-price">{variant?.sku ?? product.sku}</bdi>
+            {product.modelRef && <> · <bdi className="font-price">{product.modelRef}</bdi></>}
           </p>
         </div>
         <WishlistButton slug={product.slug} className="shrink-0 border border-line" />
       </div>
 
-      <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-600">{t(product.short)}</p>
-
-      <div className="mt-6">
-        <Price price={price} compareAt={compareAt} locale={locale} size="lg" previousLabel={dict.product.previousPrice} />
-        {d && <p className="mt-1 text-[0.82rem] font-semibold text-fes">{dict.product.save.replace("{amount}", formatMAD(d.saved, locale))}</p>}
-        <StockStatus stock={stock} labels={dict.product} className="mt-3" />
+      {/* The slip: what you pay, how, and what comes with it. */}
+      <div className="slip mt-5">
+        <div className="slip-perf -mt-px" aria-hidden />
+        <div className="relative px-4 pb-4 pt-3 sm:px-6 sm:pb-5">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <Price price={price} compareAt={compareAt} locale={locale} size="lg" previousLabel={dict.product.previousPrice} />
+            <StockStatus stock={stock} labels={dict.product} />
+          </div>
+          {d && <p className="mt-1.5 text-[0.85rem] font-semibold text-cachet">{dict.product.save.replace("{amount}", formatMAD(d.saved, locale))}</p>}
+          <div className="perf-line mt-4" aria-hidden />
+          <ul className="mt-3 space-y-2.5 text-[0.95rem]">
+            {codEnabled && (
+              <li className="flex items-start gap-3">
+                <Banknote className="mt-0.5 h-5 w-5 shrink-0 text-fes" strokeWidth={1.8} aria-hidden />
+                <span>
+                  <strong className="block font-semibold text-fes">{dict.product.cod}</strong>
+                  <span className="text-ink-600">{dict.product.codText}</span>
+                </span>
+              </li>
+            )}
+            <li className="flex items-start gap-3">
+              <Truck className="mt-0.5 h-5 w-5 shrink-0 text-fes" strokeWidth={1.8} aria-hidden />
+              <span>
+                <strong className="block font-semibold text-ink">{deliveryFrom != null ? dict.product.deliveryKnown.replace("{fee}", formatMAD(deliveryFrom, locale)) : dict.product.deliveryShort}</strong>
+                {deliveryFrom == null && <span className="text-ink-600">{dict.product.deliveryPending}</span>}
+              </span>
+            </li>
+            {product.warrantyMonths > 0 && (
+              <li className="flex items-start gap-3">
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-fes" strokeWidth={1.8} aria-hidden />
+                <strong className="font-semibold text-ink">{dict.product.warranty.replace("{n}", String(product.warrantyMonths))}</strong>
+              </li>
+            )}
+          </ul>
+          {codEnabled && <span className="stamp absolute -top-3 end-4 bg-white text-[0.8rem] sm:end-6">{dict.product.codStamp}</span>}
+        </div>
       </div>
 
       {product.variants.length > 1 && (
@@ -127,14 +162,12 @@ export function PurchasePanel({ product, brandName, categoryName, whatsapp, codE
         <WhatsAppOrder product={product} sku={sku} qty={qty} number={whatsapp} className="w-full" />
       </div>
 
-      <ul className="mt-6 divide-y divide-line border-y border-line text-[0.95rem] text-ink-600 [&>li]:py-3">
-        {codEnabled && <li>{dict.product.cod}</li>}
-        <li>{dict.product.delivery}</li>
-        {product.warrantyMonths > 0 && <li>{dict.product.warranty.replace("{n}", String(product.warrantyMonths))}</li>}
-        <li>
-          <CompareButton slug={product.slug} />
-        </li>
-      </ul>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y border-line py-2">
+        <ShareFamily product={product} price={price} />
+        <CompareButton slug={product.slug} className="min-h-11" />
+      </div>
+
+      <p className="mt-5 text-[1rem] leading-relaxed text-ink-600">{t(product.short)}</p>
 
       {mounted &&
         createPortal(
@@ -142,9 +175,9 @@ export function PurchasePanel({ product, brandName, categoryName, whatsapp, codE
             <div className="flex items-center gap-2.5">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[0.78rem] text-ink-600">{t(product.name)}</p>
-                <p className="font-semibold tabular-nums text-ink">{formatMAD(price * qty, locale)}</p>
+                <p className="font-price text-[1.05rem] text-ink">{formatMAD(price * qty, locale)}</p>
               </div>
-              <WhatsAppOrder product={product} sku={sku} qty={qty} number={whatsapp} compact className="shrink-0 !border !border-[#1f7a4d]/30" />
+              <WhatsAppOrder product={product} sku={sku} qty={qty} number={whatsapp} compact className="h-12 w-12 shrink-0" />
               <AddToCartButton product={product} sku={sku} qty={qty} className="h-12 shrink-0 gap-2 px-4 text-[0.8rem]" />
             </div>
           </div>,

@@ -10,3 +10,9 @@ export function whatsappLink(number: string, lines: { name: string; sku: string;
   const text = `${intro}\n${body}${totalLine}${url ? `\n${url}` : ""}`;
   return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
+
+/** wa.me share link without a number: WhatsApp asks which chat to send it to. Product data only. */
+export function familyShareLink(template: string, name: string, price: number, locale: Locale, url: string) {
+  const text = template.replace("{name}", name).replace("{price}", formatMAD(price, locale)).replace("{url}", url);
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}

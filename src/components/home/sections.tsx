@@ -70,12 +70,12 @@ export function CategoryIndex({ locale, dict, categories, stats }: Base & { cate
   );
 }
 
-export function ProductSection({ locale, dict, title, text, products, brands, whatsapp, listName, viewAll }: Base & { title: string; text?: string; products: Product[]; brands: Brand[]; whatsapp: string; listName: string; viewAll?: string }) {
+export function ProductSection({ locale, dict, title, text, products, brands, whatsapp, listName, viewAll, cod = true }: Base & { title: string; text?: string; products: Product[]; brands: Brand[]; whatsapp: string; listName: string; viewAll?: string; cod?: boolean }) {
   if (!products.length) return null;
   return (
     <section className="container-x py-12 sm:py-16">
       <Head title={title} text={text} action={viewAll ? { label: dict.home.viewAll, href: localePath(locale, viewAll) } : undefined} />
-      <ProductGrid products={products} brands={brands} whatsapp={whatsapp} listName={listName} rail />
+      <ProductGrid products={products} brands={brands} whatsapp={whatsapp} listName={listName} rail cod={cod} />
     </section>
   );
 }

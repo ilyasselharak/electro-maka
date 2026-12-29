@@ -31,7 +31,7 @@
   --font-sans: var(--font-latin), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-latin), var(--font-ar), ui-sans-serif, system-ui, sans-serif;
   --font-arabic-display: var(--font-latin), var(--font-ar), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-mono: var(--font-plex-mono), var(--font-ar), ui-monospace, "SFMono-Regular", monospace;
 
   /* Type scale (phone → desktop), see seo/proposals/2026-12-28-redesign.md */
   --text-display: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
