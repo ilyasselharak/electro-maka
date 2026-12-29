@@ -3,10 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppIcon } from "@/components/product/actions";
 import { buttonClass } from "@/components/ui/button";
-import { isRealPhone } from "@/lib/contact";
+import { displayPhone, isRealPhone } from "@/lib/contact";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { formatMAD, genuineDiscount } from "@/lib/money";
+import { genuineDiscount } from "@/lib/money";
+import { MAD } from "@/components/product/price";
 import type { Brand, Category, Product, SiteSettings } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +40,7 @@ export function ShopHero({ locale, dict, products, categories, brands, settings 
           <span>{s.stripDelivery}</span>
           {wa && (
             <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1.5 underline-offset-4 hover:underline">
-              <WhatsAppIcon className="h-4 w-4" /> {s.whatsapp} <bdi dir="ltr" className="font-price">{settings.whatsapp}</bdi>
+              <WhatsAppIcon className="h-4 w-4" /> {s.whatsapp} <bdi dir="ltr" className="font-price">{displayPhone(settings.whatsapp)}</bdi>
             </a>
           )}
         </div>
@@ -52,7 +53,7 @@ export function ShopHero({ locale, dict, products, categories, brands, settings 
           </h1>
           <p className="mt-3 max-w-[52ch] text-[1rem] leading-relaxed text-ink-600 sm:mt-4 sm:text-[1.1rem]">{s.subtitle}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-6">
-            {settings.codEnabled && <span className="stamp text-[0.95rem] sm:text-[1.05rem]">{s.stamp}</span>}
+            {settings.codEnabled && <span className="stamp text-[0.95rem] sm:text-[1.05rem] lg:hidden">{s.stamp}</span>}
             {wa && (
               <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "md", "h-11 px-4 sm:h-12 sm:px-5")}>
                 <WhatsAppIcon className="h-[18px] w-[18px]" /> WhatsApp
@@ -91,9 +92,7 @@ export function ShopHero({ locale, dict, products, categories, brands, settings 
                       </span>
                       <span className="line-clamp-2 text-[0.88rem] font-semibold leading-snug text-ink group-hover:text-fes">{p.name[locale]}</span>
                       <span className="mt-auto pt-2">
-                        <bdi className="font-price price-band text-[1.05rem] text-ink">
-                          {formatMAD(p.price, locale)}
-                        </bdi>
+                        <MAD amount={p.price} locale={locale} className="price-band text-[1.05rem] text-ink" />
                       </span>
                       {settings.codEnabled && (
                         <span className="mt-1.5 inline-flex items-center gap-1 text-[0.78rem] font-medium text-fes">
